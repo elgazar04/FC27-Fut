@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منظم فوت FC27 - 15 وين</title>
-  <!-- خطوط عربية عصرية -->
+  <title>منظم فوت FC27 (15 وين)</title>
+  <!-- خط القاهرة العربي -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -15,14 +15,7 @@
       theme: {
         extend: {
           fontFamily: {
-            cairo: ['Cairo', 'sans-serif'],
-          },
-          colors: {
-            fcbg: '#090d16',
-            fccard: '#111827',
-            fcneon: '#10b981',
-            fccrimson: '#ef4444',
-            fcgold: '#f59e0b',
+            cairo: ['Cairo', 'system-ui', 'sans-serif'],
           },
         },
       },
@@ -30,25 +23,25 @@
   </script>
   <style>
     body {
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Cairo', system-ui, sans-serif;
       background-color: #090d16;
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.1), transparent 35%),
-        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.07), transparent 35%),
-        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.06), transparent 40%);
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.08), transparent 36%),
+        radial-gradient(circle at 50% 92%, rgba(245, 158, 11, 0.06), transparent 40%);
       color: #f8fafc;
       min-height: 100vh;
     }
 
     .glass-card {
-      background: rgba(17, 24, 39, 0.85);
+      background: rgba(15, 23, 42, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .neon-glow {
-      box-shadow: 0 0 24px rgba(16, 185, 129, 0.16);
+      box-shadow: 0 0 26px rgba(16, 185, 129, 0.16);
     }
 
     .gold-glow {
@@ -63,7 +56,7 @@
       background: #090d16;
     }
     ::-webkit-scrollbar-thumb {
-      background: #1f2937;
+      background: #1e293b;
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
@@ -80,28 +73,33 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-500 selection:text-slate-950 pb-12">
+<body class="antialiased selection:bg-emerald-500 selection:text-slate-950 pb-14">
 
   <!-- ==================== الهيدر العلوي ==================== -->
   <header class="sticky top-0 z-40 glass-card border-b border-white/10">
     <div class="max-w-5xl mx-auto px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2">
       <!-- الشعار -->
       <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg shrink-0">
           FC
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-black text-white leading-tight">منظم فوت FC27</h1>
-          <p class="text-[11px] text-emerald-400 font-bold">15 وين • بدون بلوك Recently Met</p>
+          <h1 class="text-base sm:text-lg font-black text-white leading-tight">منظم فوت FC27 (15 وين)</h1>
+          <p class="text-[11px] text-emerald-400 font-bold">بدون بلوك Recently Met • فرق الوينات ≤ 1</p>
         </div>
       </div>
 
       <!-- أزرار التحكم السريع -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button id="btnOpenRecovery"
+          class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 text-xs font-black transition flex items-center gap-1.5 shadow-sm">
+          <span>🔧</span>
+          <span>اتلغبطنا؟ كمل من النص</span>
+        </button>
         <button id="btnToggleSetup"
-          class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 text-xs font-bold transition flex items-center gap-1.5">
+          class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 text-xs font-bold transition flex items-center gap-1">
           <span>👥</span>
-          <span>الأسماء</span>
+          <span class="hidden sm:inline">الأسماء</span>
         </button>
         <button id="btnShuffle" title="تبديل الأدوار لأسبوع جديد"
           class="px-3 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-400/30 text-xs font-bold transition flex items-center gap-1">
@@ -111,45 +109,63 @@
         <button id="btnOpenReset" title="تصفير الجدول"
           class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold transition flex items-center gap-1">
           <span>🔄</span>
-          <span class="hidden sm:inline">تصفير الجدول</span>
+          <span class="hidden sm:inline">تصفير</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-5">
+  <main class="max-w-5xl mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-4 sm:space-y-5">
+
+    <!-- ==================== بانر وضع الاستكمال المخصص ==================== -->
+    <section id="customModeBanner" class="hidden glass-card rounded-2xl p-4 border border-amber-400/40 bg-amber-500/10 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-black">وضع الاستكمال المخصص مفعل</span>
+          <span class="text-xs sm:text-sm font-bold text-amber-200">الجدول محسوب تلقائياً من الحالة اللي دخلتها</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnEditCustom"
+            class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 text-xs font-bold transition">
+            ✏️ تعديل الحالة المخصصة
+          </button>
+          <button id="btnExitCustom"
+            class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 text-xs font-bold transition">
+            ↩ العودة للجدول الأساسي (من الصفر)
+          </button>
+        </div>
+      </div>
+      <!-- بانر التشخيص في حالة وجود بلوك أو فرق وينات > 1 -->
+      <div id="customDiagnosticBox" class="hidden rounded-xl p-3 bg-rose-950/50 border border-rose-500/40 text-xs sm:text-sm text-rose-200 leading-relaxed"></div>
+    </section>
 
     <!-- ==================== 1. إعداد اللاعبين (قابل للطي) ==================== -->
     <section id="setupSection" class="glass-card rounded-2xl p-4 sm:p-5 border border-white/10 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-sm sm:text-base font-black text-white">👥 إعداد المجموعة والأسماء</h2>
-          <p class="text-xs text-slate-400">أي تعديل بيتحفظ تلقائياً على جهازك</p>
+          <p class="text-xs text-slate-400">كل التعديلات بتتحفظ تلقائياً على جهازك</p>
         </div>
 
         <!-- اختيار 6 أو 5 لاعبين -->
         <div class="flex rounded-xl bg-slate-900/90 p-1 border border-white/10">
           <button type="button" data-count="6"
-            class="btn-player-count px-3.5 py-1.5 rounded-lg text-xs font-black transition">
+            class="btn-player-count px-3 py-1.5 rounded-lg text-xs font-black transition">
             6 لاعبين (31 جولة)
           </button>
           <button type="button" data-count="5"
-            class="btn-player-count px-3.5 py-1.5 rounded-lg text-xs font-bold transition">
-            5 لاعبين
+            class="btn-player-count px-3 py-1.5 rounded-lg text-xs font-bold transition">
+            5 لاعبين (38 جولة)
           </button>
         </div>
       </div>
 
       <!-- خانات أسماء اللاعبين -->
-      <div id="namesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-        <!-- يتم توليدها ديناميكياً -->
-      </div>
+      <div id="namesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
     </section>
 
     <!-- ==================== 2. بطاقة الجولة الحالية ==================== -->
-    <section id="activeRoundSection" class="glass-card rounded-2xl p-4 sm:p-5 border border-emerald-500/30 neon-glow">
-      <!-- يتم توليدها ديناميكياً -->
-    </section>
+    <section id="activeRoundSection" class="glass-card rounded-2xl p-4 sm:p-5 border border-emerald-500/30 neon-glow"></section>
 
     <!-- ==================== 3. التبويبات (اللاعبين / الجدول الكامل) ==================== -->
     <div class="flex rounded-2xl bg-slate-900/90 p-1 border border-white/10 max-w-md mx-auto">
@@ -165,9 +181,7 @@
 
     <!-- ==================== 4. لوحة اللاعبين و Recently Met ==================== -->
     <section id="dashboardView" class="space-y-3">
-      <div id="playersDashboard" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-        <!-- بطاقات اللاعبين -->
-      </div>
+      <div id="playersDashboard" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
     </section>
 
     <!-- ==================== 5. الجدول الكامل للجولات ==================== -->
@@ -175,7 +189,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-base sm:text-lg font-extrabold text-white">📅 الجدول الكامل للجولات</h2>
-          <p class="text-xs text-slate-400">اضغط على أي ماتش أو جولة لتحديث حالتها</p>
+          <p class="text-xs text-slate-400">اضغط على أي جولة للانتقال إليها مباشرة • <span class="text-emerald-400 font-bold">✓ 0 تعارض Recently Met</span></p>
         </div>
         <div id="scheduleStats" class="flex flex-wrap items-center gap-2 text-xs font-bold"></div>
       </div>
@@ -183,11 +197,12 @@
       <div id="endSummaryNote" class="rounded-xl p-3 bg-slate-900/80 border border-white/10 text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
 
       <div class="overflow-x-auto rounded-xl border border-white/10">
-        <table class="w-full text-right border-collapse min-w-[560px]">
+        <table class="w-full text-right border-collapse min-w-[600px]">
           <thead>
             <tr class="bg-slate-900/90 text-slate-400 text-xs border-b border-white/10">
               <th class="py-2.5 px-3 font-bold w-14 text-center">جولة</th>
-              <th class="py-2.5 px-3 font-bold">الماتشات (الفايز 🏆 ← اللي بيدي الوين 🚪)</th>
+              <th class="py-2.5 px-3 font-bold">الماتشات (🏆 يكسب ← 🚪 يطلع قبل الخسارة)</th>
+              <th class="py-2.5 px-3 font-bold w-28">بيرتاح</th>
               <th class="py-2.5 px-3 font-bold w-44">الرصيد بعد الجولة</th>
               <th class="py-2.5 px-3 font-bold w-24 text-center">الحالة</th>
             </tr>
@@ -198,11 +213,75 @@
     </section>
   </main>
 
+  <!-- ==================== نافذة "اتلغبطنا؟ كمل من النص" (Recovery Modal) ==================== -->
+  <div id="recoveryModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="glass-card rounded-3xl w-full max-w-3xl max-h-[92vh] flex flex-col border border-amber-400/40 shadow-2xl overflow-hidden">
+      <!-- هيدر النافذة -->
+      <div class="p-4 sm:p-5 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 bg-slate-900/80">
+        <div>
+          <h3 class="text-base sm:text-lg font-black text-amber-400 flex items-center gap-2">
+            <span>🔧</span> اتلغبطنا؟ كمل من النص
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">دخل وينات كل لاعب وآخر 3 خصوم قابلهم، وهنحسبلك أفضل جدول يكمل للـ 15 وين!</p>
+        </div>
+        <button id="btnCloseRecovery" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-black text-sm border border-white/10">
+          ✕
+        </button>
+      </div>
+
+      <!-- شريط أدوات النافذة -->
+      <div class="px-4 sm:px-5 py-3 bg-slate-900/50 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+        <!-- اختيار 6 أو 5 لاعبين -->
+        <div class="flex rounded-xl bg-slate-950/90 p-1 border border-white/10">
+          <button type="button" data-rec-count="6"
+            class="btn-rec-count px-3 py-1.5 rounded-lg text-xs font-black transition">
+            6 لاعبين
+          </button>
+          <button type="button" data-rec-count="5"
+            class="btn-rec-count px-3 py-1.5 rounded-lg text-xs font-bold transition">
+            5 لاعبين
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btnPullCurrentState"
+            class="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 text-xs font-bold transition">
+            📥 سحب الوضع الحالي
+          </button>
+          <button type="button" id="btnClearRecoveryInputs"
+            class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-white/10 text-xs font-bold transition">
+            🧹 تصفير الخانات
+          </button>
+        </div>
+      </div>
+
+      <!-- جسم النافذة (قابل للتمرير) -->
+      <div id="recoveryCardsContainer" class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1"></div>
+
+      <!-- فوتر النافذة -->
+      <div class="p-4 sm:p-5 border-t border-white/10 bg-slate-900/80 flex flex-wrap items-center justify-between gap-3">
+        <p id="recoveryStatusHint" class="text-xs text-slate-400">
+          💡 لو لاعب قابل حد غريب من بره الشلة، اختار "— لا يوجد / خصم خارجي —".
+        </p>
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <button type="button" id="btnCancelRecovery"
+            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-white/10">
+            إلغاء
+          </button>
+          <button type="button" id="btnRunSolver"
+            class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-gradient-to-l from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-slate-950 text-xs sm:text-sm font-black shadow-lg transition">
+            🚀 احسب وكمل الجدول من هنا
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== نافذة تأكيد تصفير الجدول ==================== -->
   <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-2xl p-6 max-w-sm w-full border border-rose-500/40 space-y-4">
       <h3 class="text-lg font-black text-white">تصفير الجدول؟</h3>
-      <p class="text-sm text-slate-400">سيتم مسح كل الماتشات المكتملة وإعادة الجميع إلى 0 وين (الأسماء ستبقى محفوظة).</p>
+      <p class="text-sm text-slate-400">سيتم مسح التقدم وإعادة الجميع إلى 0 وين (الأسماء ستبقى محفوظة).</p>
       <div class="flex items-center justify-end gap-2">
         <button id="btnCancelReset" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">إلغاء</button>
         <button id="btnConfirmReset" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-black text-white">نعم، صفّر الآن</button>
@@ -232,9 +311,9 @@
     تم بنجاح!
   </div>
 
-  <!-- ==================== منطق التطبيق (100% محلي عبر localStorage) ==================== -->
+  <!-- ==================== منطق التطبيق الكامل ==================== -->
   <script>
-    const STORAGE_KEY = 'fc27_fut_standalone_v1';
+    const STORAGE_KEY = 'fc27_fut_planner_v2';
     const DEFAULT_NAMES = ['أحمد', 'محمد', 'يوسف', 'عمر', 'كريم', 'مصطفى'];
     const TARGET_WINS = 15;
 
@@ -242,11 +321,25 @@
     let state = {
       playerCount: 6,
       names: [...DEFAULT_NAMES],
-      completed: {}, // { "roundIdx-matchIdx": true }
-      setupOpen: true,
+      currentRoundIndex: 0, // عدد الجولات المكتملة (0 = لم تكتمل أي جولة بعد)
+      setupOpen: false,
+      customMode: false,
+      customStartWins: null,    // Array<number>
+      customStartRecent: null,  // Array<Array<number>> (oldest -> newest)
+      customSchedule: null,     // Array<{ roundNumber, phase, matches: [{winner, giver}], winsAfter }>
+      customDiagnostics: null,  // { stuckPlayers, reasonText } | null
     };
 
-    let schedule = [];
+    // حالة مسودة نافذة الاستكمال المخصص
+    let recDraft = {
+      playerCount: 6,
+      names: [...DEFAULT_NAMES],
+      wins: [0, 0, 0, 0, 0, 0],
+      // لكل لاعب: [slot1_newest, slot2_middle, slot3_oldest] بقيم -1 أو index
+      slots: Array.from({ length: 6 }, () => [-1, -1, -1]),
+    };
+
+    let activeSchedule = [];
     let countdownTimer = null;
 
     // =========================================================================
@@ -262,13 +355,18 @@
           state.names = Array.isArray(parsed.names) && parsed.names.length >= 6
             ? parsed.names
             : [...DEFAULT_NAMES];
-          state.completed = parsed.completed && typeof parsed.completed === 'object'
-            ? parsed.completed
-            : {};
-          state.setupOpen = typeof parsed.setupOpen === 'boolean' ? parsed.setupOpen : true;
+          state.currentRoundIndex = Number.isInteger(parsed.currentRoundIndex) && parsed.currentRoundIndex >= 0
+            ? parsed.currentRoundIndex
+            : 0;
+          state.setupOpen = typeof parsed.setupOpen === 'boolean' ? parsed.setupOpen : false;
+          state.customMode = Boolean(parsed.customMode);
+          state.customStartWins = Array.isArray(parsed.customStartWins) ? parsed.customStartWins : null;
+          state.customStartRecent = Array.isArray(parsed.customStartRecent) ? parsed.customStartRecent : null;
+          state.customSchedule = Array.isArray(parsed.customSchedule) ? parsed.customSchedule : null;
+          state.customDiagnostics = parsed.customDiagnostics || null;
         }
       } catch (e) {
-        // استخدام القيم الافتراضية في حالة وجود خطأ
+        // تجاهل واستخدم الافتراضي
       }
     }
 
@@ -276,228 +374,457 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        // تجاهل إذا كان التخزين ممتلئاً أو محظوراً
+        // تجاهل
       }
     }
 
     // =========================================================================
-    // 2. الجداول الرياضية الصارمة (6 لاعبين = 31 جولة، 5 لاعبين)
+    // 2. الجداول الأساسية الموثقة (من 0 وين)
     // =========================================================================
-    // الدورة الأساسية لـ 6 لاعبين (10 جولات = +5 وين للكل، فاصل 4 ماتشات)
+    // 6 لاعبين: دورة 10 جولات (0-indexed)
     const CYCLE_6 = [
-      [[0, 1], [3, 2], [4, 5]], // R1: (1>2), (4>3), (5>6)
-      [[2, 0], [1, 4], [5, 3]], // R2: (3>1), (2>5), (6>4)
-      [[0, 3], [1, 5], [2, 4]], // R3: (1>4), (2>6), (3>5)
-      [[4, 0], [3, 1], [5, 2]], // R4: (5>1), (4>2), (6>3)
-      [[0, 5], [2, 1], [4, 3]], // R5: (1>6), (3>2), (5>4)
-      [[1, 0], [3, 2], [5, 4]], // R6: (2>1), (4>3), (6>5)
-      [[0, 2], [4, 1], [5, 3]], // R7: (1>3), (5>2), (6>4)
-      [[3, 0], [1, 5], [2, 4]], // R8: (4>1), (2>6), (3>5)
-      [[0, 4], [3, 1], [2, 5]], // R9: (1>5), (4>2), (3>6)
-      [[5, 0], [1, 2], [4, 3]], // R10: (6>1), (2>3), (5>4)
+      [[0, 1], [3, 2], [4, 5]], // R1
+      [[2, 0], [1, 4], [5, 3]], // R2
+      [[0, 3], [1, 5], [2, 4]], // R3
+      [[4, 0], [3, 1], [5, 2]], // R4
+      [[0, 5], [2, 1], [4, 3]], // R5
+      [[1, 0], [3, 2], [5, 4]], // R6
+      [[0, 2], [4, 1], [5, 3]], // R7
+      [[3, 0], [1, 5], [2, 4]], // R8
+      [[0, 4], [3, 1], [2, 5]], // R9
+      [[5, 0], [1, 2], [4, 3]], // R10
     ];
 
-    // الدورة الأساسية لـ 5 لاعبين (5 جولات = +2 وين للكل)
+    // 5 لاعبين: دورة 5 جولات (0-indexed)
     const CYCLE_5 = [
-      [[0, 1], [2, 4]], // R1
-      [[1, 2], [3, 0]], // R2
-      [[2, 3], [4, 1]], // R3
-      [[3, 4], [0, 2]], // R4
-      [[4, 0], [1, 3]], // R5
+      [[0, 1], [2, 3]], // R1
+      [[1, 2], [4, 0]], // R2
+      [[3, 4], [2, 0]], // R3
+      [[4, 2], [3, 1]], // R4
+      [[1, 4], [0, 3]], // R5
     ];
 
-    function canMatch(a, b, wins, recent, target) {
-      if (a === b) return false;
-      if (wins[a] >= target || wins[b] >= target) return false;
-      if (Math.abs(wins[a] - wins[b]) > 1) return false;
-      if (recent[a].includes(b) || recent[b].includes(a)) return false;
+    // تحديث الحالة (recent مخزنة oldest -> newest)
+    function applyMatch(winner, giver, wins, recent) {
+      wins[winner] += 1;
+      recent[winner] = [...recent[winner], giver].slice(-3);
+      recent[giver] = [...recent[giver], winner].slice(-3);
+    }
+
+    function canMatch(u, v, wins, recent) {
+      if (u === v) return false;
+      if (wins[u] >= TARGET_WINS || wins[v] >= TARGET_WINS) return false;
+      if (Math.abs(wins[u] - wins[v]) > 1) return false;
+      if (recent[u].includes(v) || recent[v].includes(u)) return false;
       return true;
     }
 
-    function applyMatchToSim(winner, giver, wins, recent) {
-      wins[winner] += 1;
-      recent[winner] = [giver, ...recent[winner]].slice(0, 3);
-      recent[giver] = [winner, ...recent[giver]].slice(0, 3);
-    }
-
-    function generateSchedule(n) {
+    function generateDefaultSchedule(n) {
       const wins = Array(n).fill(0);
       const recent = Array.from({ length: n }, () => []);
       const rounds = [];
 
+      const pushRounds = (list, phase) => {
+        list.forEach((pairs) => {
+          const matches = pairs.map(([winner, giver]) => {
+            applyMatch(winner, giver, wins, recent);
+            return { winner, giver };
+          });
+          rounds.push({
+            roundNumber: rounds.length + 1,
+            phase,
+            matches,
+            winsAfter: [...wins],
+          });
+        });
+      };
+
       if (n === 6) {
-        // جولات 1-10 (0->5) + جولات 11-20 (5->10) + جولات 21-28 (10->14)
-        const baseOrder = [...CYCLE_6, ...CYCLE_6, ...CYCLE_6.slice(0, 8)];
-        baseOrder.forEach((pairs) => {
-          const matches = pairs.map(([winner, giver]) => {
-            applyMatchToSim(winner, giver, wins, recent);
-            return { winner, giver };
-          });
-          rounds.push({
-            roundNumber: rounds.length + 1,
-            phase: 'cycle',
-            matches,
-            winsAfter: [...wins],
-          });
-        });
-
-        // جولات التقفيل (29، 30، 31)
-        const closing6 = [
-          [[0, 4], [1, 3], [2, 5]], // R29: 1,2,3 -> 15
-          [[3, 4]],                 // R30: 4 -> 15 (6 يستنى)
-          [[4, 5]],                 // R31: 5 -> 15 (6 يقف عند 14)
-        ];
-        closing6.forEach((pairs) => {
-          const matches = pairs.map(([winner, giver]) => {
-            applyMatchToSim(winner, giver, wins, recent);
-            return { winner, giver };
-          });
-          rounds.push({
-            roundNumber: rounds.length + 1,
-            phase: 'closing',
-            matches,
-            winsAfter: [...wins],
-          });
-        });
-
+        pushRounds(CYCLE_6, 'cycle');             // R1..10 (الكل 5)
+        pushRounds(CYCLE_6, 'cycle');             // R11..20 (الكل 10)
+        pushRounds(CYCLE_6.slice(0, 8), 'cycle'); // R21..28 (الكل 14)
+        pushRounds([
+          [[0, 4], [1, 3], [2, 5]], // R29 (0,1,2 -> 15)
+          [[3, 4]],                 // R30 (3 -> 15)
+          [[4, 5]],                 // R31 (4 -> 15, 5 -> 14)
+        ], 'closing');
         return rounds;
       }
 
-      // نظام 5 لاعبين: 7 دورات (35 جولة) توصل الكل لـ 14-0
-      for (let c = 0; c < 7; c++) {
-        CYCLE_5.forEach((pairs) => {
-          const matches = pairs.map(([winner, giver]) => {
-            applyMatchToSim(winner, giver, wins, recent);
-            return { winner, giver };
-          });
-          rounds.push({
-            roundNumber: rounds.length + 1,
-            phase: 'cycle',
-            matches,
-            winsAfter: [...wins],
-          });
-        });
+      // 5 لاعبين: 38 جولة
+      for (let i = 0; i < 7; i++) {
+        pushRounds(CYCLE_5, 'cycle'); // R1..35 (الكل 14)
       }
-
-      // تقفيل 5 لاعبين بدون كسر Recently Met
-      let safety = 0;
-      while (safety < 15) {
-        safety++;
-        const activePlayers = [];
-        for (let i = 0; i < n; i++) {
-          if (wins[i] < TARGET_WINS) activePlayers.push(i);
-        }
-        if (activePlayers.length < 2) break;
-
-        const bestRound = findBestClosingRound(activePlayers, wins, recent, TARGET_WINS);
-        if (!bestRound || bestRound.length === 0) break;
-
-        const matches = bestRound.map(([winner, giver]) => {
-          applyMatchToSim(winner, giver, wins, recent);
-          return { winner, giver };
-        });
-
-        rounds.push({
-          roundNumber: rounds.length + 1,
-          phase: 'closing',
-          matches,
-          winsAfter: [...wins],
-        });
-      }
+      pushRounds([
+        [[1, 0], [2, 3]], // R36 (1, 2 -> 15)
+        [[0, 4]],         // R37 (0 -> 15)
+        [[3, 4]],         // R38 (3 -> 15, 4 -> 14)
+      ], 'closing');
 
       return rounds;
     }
 
-    function findBestClosingRound(activePlayers, wins, recent, target) {
-      let bestMatches = [];
-      let bestScore = -1;
-
-      function backtrack(usedMask, currentPairs) {
-        if (currentPairs.length > 0) {
-          const simWins = [...wins];
-          const simRecent = recent.map((r) => [...r]);
-          let finishers = 0;
-          for (const [w, g] of currentPairs) {
-            applyMatchToSim(w, g, simWins, simRecent);
-            if (simWins[w] === target) finishers++;
-          }
-          let futureEdges = 0;
-          for (let i = 0; i < simWins.length; i++) {
-            for (let j = i + 1; j < simWins.length; j++) {
-              if (canMatch(i, j, simWins, simRecent, target)) futureEdges++;
-            }
-          }
-          const score = currentPairs.length * 100 + futureEdges * 15 + finishers * 10;
-          if (score > bestScore) {
-            bestScore = score;
-            bestMatches = currentPairs.map((p) => [...p]);
+    // =========================================================================
+    // 3. محرك البحث الذكي Beam Search (solveCustomSchedule)
+    // =========================================================================
+    function getValidEdges(n, wins, recent) {
+      const edges = [];
+      for (let u = 0; u < n; u++) {
+        if (wins[u] >= TARGET_WINS) continue;
+        for (let v = u + 1; v < n; v++) {
+          if (canMatch(u, v, wins, recent)) {
+            edges.push([u, v]);
           }
         }
+      }
+      return edges;
+    }
 
-        let firstIdx = -1;
-        for (let i = 0; i < activePlayers.length; i++) {
-          if (!(usedMask & (1 << i))) {
-            firstIdx = i;
-            break;
-          }
+    function generateMatchings(n, edges, allowSmaller) {
+      const all = [];
+      const used = Array(n).fill(false);
+
+      function dfs(idx, current) {
+        if (current.length > 0) {
+          all.push([...current]);
         }
-        if (firstIdx === -1) return;
-
-        backtrack(usedMask | (1 << firstIdx), currentPairs);
-
-        const pA = activePlayers[firstIdx];
-        for (let j = firstIdx + 1; j < activePlayers.length; j++) {
-          if (usedMask & (1 << j)) continue;
-          const pB = activePlayers[j];
-          if (!canMatch(pA, pB, wins, recent, target)) continue;
-
-          currentPairs.push([pA, pB]);
-          backtrack(usedMask | (1 << firstIdx) | (1 << j), currentPairs);
-          currentPairs.pop();
+        for (let i = idx; i < edges.length; i++) {
+          const [u, v] = edges[i];
+          if (!used[u] && !used[v]) {
+            used[u] = true;
+            used[v] = true;
+            current.push([u, v]);
+            dfs(i + 1, current);
+            current.pop();
+            used[u] = false;
+            used[v] = false;
+          }
         }
       }
 
-      backtrack(0, []);
-      return bestMatches;
+      dfs(0, []);
+      if (all.length === 0) return [];
+
+      if (allowSmaller) {
+        return all;
+      }
+
+      // اختيار التوافقات العظمى (Maximal matchings) فقط لتسريع التقدم المتوازي
+      const maximal = all.filter((m) => {
+        const inM = new Set();
+        m.forEach(([u, v]) => { inM.add(u); inM.add(v); });
+        return !edges.some(([u, v]) => !inM.has(u) && !inM.has(v));
+      });
+      return maximal.length > 0 ? maximal : all;
+    }
+
+    function expandDirections(matching, wins) {
+      let combos = [[]];
+      for (const [u, v] of matching) {
+        const dirs = [];
+        if (wins[u] < wins[v]) {
+          dirs.push([u, v]); // الأقل وينات يكسب
+          if (wins[v] === 14 && wins[u] === 13) dirs.push([v, u]);
+        } else if (wins[v] < wins[u]) {
+          dirs.push([v, u]); // الأقل وينات يكسب
+          if (wins[u] === 14 && wins[v] === 13) dirs.push([u, v]);
+        } else {
+          dirs.push([u, v]);
+          dirs.push([v, u]);
+        }
+
+        const nextCombos = [];
+        for (const c of combos) {
+          for (const d of dirs) {
+            nextCombos.push([...c, d]);
+          }
+        }
+        combos = nextCombos;
+      }
+      return combos;
+    }
+
+    function evaluateState(n, wins, recent) {
+      let sumWins = 0;
+      let finishedCount = 0;
+      let minActive = TARGET_WINS;
+      let maxActive = 0;
+      let activeCount = 0;
+
+      for (let i = 0; i < n; i++) {
+        sumWins += wins[i];
+        if (wins[i] >= TARGET_WINS) {
+          finishedCount++;
+        } else {
+          activeCount++;
+          if (wins[i] < minActive) minActive = wins[i];
+          if (wins[i] > maxActive) maxActive = wins[i];
+        }
+      }
+
+      const spread = activeCount > 0 ? maxActive - minActive : 0;
+      const edges = getValidEdges(n, wins, recent);
+
+      // حساب اللاعبين المعزولين (0 خصوم متاحين)
+      let isolatedCount = 0;
+      if (activeCount >= 2) {
+        const deg = Array(n).fill(0);
+        for (const [u, v] of edges) {
+          deg[u]++;
+          deg[v]++;
+        }
+        for (let i = 0; i < n; i++) {
+          if (wins[i] < TARGET_WINS && deg[i] === 0) isolatedCount++;
+        }
+      }
+
+      let score = sumWins * 200;
+      if (spread > 1) score -= 800 * (spread - 1);
+      else if (spread === 1) score -= 5;
+
+      // معاقبة تقفيل لاعب لـ 15 بدري بينما لسه فيه لاعبين تحت 14
+      if (activeCount > 0 && minActive <= 13) {
+        score -= finishedCount * 60 * (14 - minActive);
+      }
+
+      if (activeCount >= 2) {
+        score -= 150 * isolatedCount;
+      }
+      score += 8 * edges.length;
+
+      return score;
+    }
+
+    function isBetterTerminal(a, b) {
+      if (!b) return true;
+      if (a.finishedCount !== b.finishedCount) return a.finishedCount > b.finishedCount;
+      if (a.totalWins !== b.totalWins) return a.totalWins > b.totalWins;
+      return a.rounds.length < b.rounds.length;
+    }
+
+    function solveCustomSchedule(numPlayers, startWins, startRecent) {
+      const BEAM_WIDTH = 120;
+      const MAX_ROUNDS = 90;
+
+      const initWins = [...startWins];
+      const initRecent = startRecent.map((arr) => [...arr].slice(-3));
+
+      const makeMetrics = (wins, rounds) => {
+        let finishedCount = 0;
+        let totalWins = 0;
+        for (let i = 0; i < numPlayers; i++) {
+          totalWins += wins[i];
+          if (wins[i] >= TARGET_WINS) finishedCount++;
+        }
+        return { finishedCount, totalWins, rounds };
+      };
+
+      let bestTerminal = {
+        wins: initWins,
+        recent: initRecent,
+        ...makeMetrics(initWins, []),
+      };
+
+      let beam = [{
+        wins: initWins,
+        recent: initRecent,
+        rounds: [],
+        score: evaluateState(numPlayers, initWins, initRecent),
+      }];
+
+      for (let step = 0; step < MAX_ROUNDS; step++) {
+        const nextCandidates = [];
+        const seen = new Set();
+
+        for (const node of beam) {
+          const edges = getValidEdges(numPlayers, node.wins, node.recent);
+          if (edges.length === 0) {
+            const term = {
+              wins: node.wins,
+              recent: node.recent,
+              ...makeMetrics(node.wins, node.rounds),
+            };
+            if (isBetterTerminal(term, bestTerminal)) bestTerminal = term;
+            continue;
+          }
+
+          let activeCount = 0;
+          let minActive = TARGET_WINS;
+          let maxActive = 0;
+          for (let i = 0; i < numPlayers; i++) {
+            if (node.wins[i] < TARGET_WINS) {
+              activeCount++;
+              if (node.wins[i] < minActive) minActive = node.wins[i];
+              if (node.wins[i] > maxActive) maxActive = node.wins[i];
+            }
+          }
+          const spread = activeCount > 0 ? maxActive - minActive : 0;
+          const allowSmaller = activeCount <= 5 || minActive >= 12 || spread >= 2;
+
+          const matchings = generateMatchings(numPlayers, edges, allowSmaller);
+
+          for (const matching of matchings) {
+            const dirCombos = expandDirections(matching, node.wins);
+            for (const directedPairs of dirCombos) {
+              const nextWins = [...node.wins];
+              const nextRecent = node.recent.map((r) => [...r]);
+
+              for (const [w, g] of directedPairs) {
+                applyMatch(w, g, nextWins, nextRecent);
+              }
+
+              const key = nextWins.join(',') + '|' + nextRecent.map((r) => r.join('.')).join(';');
+              if (seen.has(key)) continue;
+              seen.add(key);
+
+              const nextRounds = [...node.rounds, {
+                roundNumber: node.rounds.length + 1,
+                phase: minActive >= 13 ? 'closing' : 'cycle',
+                matches: directedPairs.map(([winner, giver]) => ({ winner, giver })),
+                winsAfter: [...nextWins],
+              }];
+
+              const metrics = makeMetrics(nextWins, nextRounds);
+              const termCandidate = { wins: nextWins, recent: nextRecent, ...metrics };
+              if (isBetterTerminal(termCandidate, bestTerminal)) {
+                bestTerminal = termCandidate;
+              }
+
+              // لو وصلنا للحد الأقصى (n-1 مقفلين 15)، نكمل نحتفظ بيها كأفضل حل
+              if (metrics.finishedCount < numPlayers - 1) {
+                nextCandidates.push({
+                  wins: nextWins,
+                  recent: nextRecent,
+                  rounds: nextRounds,
+                  score: evaluateState(numPlayers, nextWins, nextRecent),
+                });
+              }
+            }
+          }
+        }
+
+        if (nextCandidates.length === 0) break;
+
+        nextCandidates.sort((a, b) => b.score - a.score);
+        beam = nextCandidates.slice(0, BEAM_WIDTH);
+      }
+
+      // تشخيص الحالة النهائية لو أقل من (n-1) وصلوا 15
+      let diagnostics = null;
+      if (bestTerminal.finishedCount < numPlayers - 1) {
+        const stuck = [];
+        for (let i = 0; i < numPlayers; i++) {
+          if (bestTerminal.wins[i] < TARGET_WINS) {
+            stuck.push(i);
+          }
+        }
+
+        let hasWinGap = false;
+        let hasRecentBlock = false;
+        for (let a = 0; a < stuck.length; a++) {
+          for (let b = a + 1; b < stuck.length; b++) {
+            const u = stuck[a];
+            const v = stuck[b];
+            if (Math.abs(bestTerminal.wins[u] - bestTerminal.wins[v]) > 1) {
+              hasWinGap = true;
+            } else if (bestTerminal.recent[u].includes(v) || bestTerminal.recent[v].includes(u)) {
+              hasRecentBlock = true;
+            }
+          }
+        }
+
+        const reasons = [];
+        if (hasWinGap) reasons.push('وجود فرق وينات أكبر من 1 بين اللاعبين المتبقين');
+        if (hasRecentBlock) reasons.push('تعارض Recently Met (كل اللاعبين المتبقين موجودين في آخر 3 ماتشات لبعض)');
+
+        diagnostics = {
+          stuckIndices: stuck,
+          stuckWins: stuck.map((idx) => bestTerminal.wins[idx]),
+          reasons,
+        };
+      }
+
+      return {
+        rounds: bestTerminal.rounds,
+        finalWins: bestTerminal.wins,
+        finalRecent: bestTerminal.recent,
+        finishedCount: bestTerminal.finishedCount,
+        diagnostics,
+      };
     }
 
     // =========================================================================
-    // 3. حساب حالة اللاعبين والجولة الحالية
+    // 4. حساب حالة اللاعبين الحالية (يدعم الوضع الأساسي والمخصص)
     // =========================================================================
-    function computePlayerStates() {
-      const n = state.playerCount;
-      const wins = Array(n).fill(0);
-      const recent = Array.from({ length: n }, () => []);
+    function getActiveSchedule() {
+      if (state.customMode && Array.isArray(state.customSchedule)) {
+        return state.customSchedule;
+      }
+      return generateDefaultSchedule(state.playerCount);
+    }
 
-      for (let r = 0; r < schedule.length; r++) {
-        const round = schedule[r];
-        for (let m = 0; m < round.matches.length; m++) {
-          if (state.completed[`${r}-${m}`]) {
-            const { winner, giver } = round.matches[m];
-            applyMatchToSim(winner, giver, wins, recent);
-          }
+    function computeCurrentPlayerStates() {
+      const n = state.playerCount;
+      const wins = state.customMode && state.customStartWins
+        ? [...state.customStartWins]
+        : Array(n).fill(0);
+      const recent = state.customMode && state.customStartRecent
+        ? state.customStartRecent.map((r) => [...r])
+        : Array.from({ length: n }, () => []);
+
+      const limit = Math.min(state.currentRoundIndex, activeSchedule.length);
+      for (let r = 0; r < limit; r++) {
+        for (const mt of activeSchedule[r].matches) {
+          applyMatch(mt.winner, mt.giver, wins, recent);
         }
       }
       return { wins, recent };
     }
 
-    function getActiveRoundIndex() {
-      for (let r = 0; r < schedule.length; r++) {
-        const allDone = schedule[r].matches.every((_, m) => Boolean(state.completed[`${r}-${m}`]));
-        if (!allDone) return r;
-      }
-      return -1;
-    }
-
     // =========================================================================
-    // 4. دوال العرض (Rendering)
+    // 5. دوال العرض الرئيسية
     // =========================================================================
     function renderAll() {
-      schedule = generateSchedule(state.playerCount);
+      activeSchedule = getActiveSchedule();
+      if (state.currentRoundIndex > activeSchedule.length) {
+        state.currentRoundIndex = activeSchedule.length;
+      }
+      renderCustomBanner();
       renderSetup();
       renderActiveRound();
       renderDashboard();
       renderScheduleTable();
+    }
+
+    function renderCustomBanner() {
+      const banner = document.getElementById('customModeBanner');
+      const diagBox = document.getElementById('customDiagnosticBox');
+      const shuffleBtn = document.getElementById('btnShuffle');
+
+      if (!state.customMode) {
+        banner.classList.add('hidden');
+        shuffleBtn.classList.remove('hidden');
+        return;
+      }
+
+      banner.classList.remove('hidden');
+      shuffleBtn.classList.add('hidden'); // إخفاء التبديل العشوائي في الوضع المخصص
+
+      if (state.customDiagnostics) {
+        const { stuckIndices, stuckWins, reasons } = state.customDiagnostics;
+        const stuckNames = stuckIndices
+          .map((idx, i) => `<strong>${escapeHtml(state.names[idx])}</strong> (${stuckWins[i]} وين)`)
+          .join('، ');
+        diagBox.innerHTML = `
+          <div class="font-black text-rose-300 mb-1">⚠️ تنبيه: الجدول المخصص وقف قبل ما الكل يقفل 15 وين</div>
+          <p>اللاعبين اللي وقفوا: ${stuckNames}.</p>
+          <p class="mt-1">السبب: <strong>${reasons.join(' + ') || 'حالة مقفولة (Deadlock)'}</strong>.</p>
+          <p class="mt-1 text-amber-300 font-bold">💡 الحل السريع: لاعب واحد منهم يلعب ماتش خارجي (بره الشلة) عشان يزق قائمة الـ Recently Met أو يقرّب فرق الوينات، وبعدها عدّل الحالة هنا وهنكمل علطول!</p>
+        `;
+        diagBox.classList.remove('hidden');
+      } else {
+        diagBox.classList.add('hidden');
+      }
     }
 
     function renderSetup() {
@@ -508,8 +835,8 @@
         const cnt = Number(btn.dataset.count);
         const isSel = cnt === state.playerCount;
         btn.className = isSel
-          ? 'btn-player-count px-3.5 py-1.5 rounded-lg text-xs font-black bg-emerald-500 text-slate-950 transition'
-          : 'btn-player-count px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+          ? 'btn-player-count px-3 py-1.5 rounded-lg text-xs font-black bg-emerald-500 text-slate-950 transition'
+          : 'btn-player-count px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
       });
 
       const grid = document.getElementById('namesGrid');
@@ -531,6 +858,7 @@
           const idx = Number(e.target.dataset.nameIdx);
           state.names[idx] = e.target.value.trim() || `لاعب ${idx + 1}`;
           saveState();
+          renderCustomBanner();
           renderActiveRound();
           renderDashboard();
           renderScheduleTable();
@@ -540,28 +868,34 @@
 
     function renderActiveRound() {
       const container = document.getElementById('activeRoundSection');
-      const activeIdx = getActiveRoundIndex();
+      const idx = state.currentRoundIndex;
 
-      if (activeIdx === -1) {
+      if (activeSchedule.length === 0 || idx >= activeSchedule.length) {
         container.innerHTML = `
           <div class="text-center py-5 space-y-3">
             <div class="text-4xl">🏆</div>
-            <h2 class="text-xl font-black text-amber-400">ألف مبروك! خلصتوا الـ 15 وين بالكامل</h2>
-            <p class="text-xs sm:text-sm text-slate-300">تقدر تدوس على "تبديل الأدوار" فوق عشان تجهز جدول الأسبوع الجاي.</p>
-            <button id="btnUndoLastDone" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-white/10 transition">
-              ↩ الرجوع لآخر جولة
-            </button>
+            <h2 class="text-xl font-black text-amber-400">
+              ${activeSchedule.length === 0 ? 'مفيش جولات متبقية في الحالة الحالية' : 'ألف مبروك! خلصتوا الجدول بالكامل'}
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300">
+              ${state.customMode ? 'تقدر تعدل الحالة المخصصة أو ترجع للجدول الأساسي من فوق.' : 'تقدر تدوس على "تبديل الأدوار" فوق عشان تجهز جدول الأسبوع الجاي.'}
+            </p>
+            ${idx > 0 ? `
+              <button id="btnUndoLastDone" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-white/10 transition">
+                ↩ الرجوع للجولة السابقة
+              </button>
+            ` : ''}
           </div>
         `;
         document.getElementById('btnUndoLastDone')?.addEventListener('click', () => {
-          undoRound(schedule.length - 1);
+          state.currentRoundIndex = Math.max(0, state.currentRoundIndex - 1);
+          saveState();
+          renderAll();
         });
         return;
       }
 
-      const round = schedule[activeIdx];
-      const completedInRound = round.matches.filter((_, m) => state.completed[`${activeIdx}-${m}`]).length;
-
+      const round = activeSchedule[idx];
       const playingSet = new Set();
       round.matches.forEach((mt) => {
         playingSet.add(mt.winner);
@@ -573,55 +907,41 @@
       }
 
       const matchesHtml = round.matches
-        .map((mt, mIdx) => {
-          const isDone = Boolean(state.completed[`${activeIdx}-${mIdx}`]);
-          return `
-            <div class="rounded-2xl p-3.5 border transition flex flex-col justify-between gap-3 ${
-              isDone
-                ? 'bg-emerald-950/30 border-emerald-500/40 opacity-75'
-                : 'bg-slate-900/85 border-white/10'
-            }">
-              <div class="flex items-center justify-between text-xs font-bold">
-                <span class="text-slate-400">ماتش ${mIdx + 1}</span>
-                ${isDone ? '<span class="text-emerald-400">تم ✓</span>' : '<span class="text-amber-400">جاري اللعب</span>'}
-              </div>
-
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex-1 text-center bg-emerald-500/10 border border-emerald-500/30 rounded-xl py-2 px-2">
-                  <div class="text-[10px] text-emerald-400 font-bold">🏆 بيكسب</div>
-                  <div class="text-sm font-black text-white truncate">${escapeHtml(state.names[mt.winner])}</div>
-                </div>
-                <div class="text-slate-500 font-black text-[11px]">VS</div>
-                <div class="flex-1 text-center bg-slate-800/90 border border-white/10 rounded-xl py-2 px-2">
-                  <div class="text-[10px] text-slate-400 font-bold">🚪 بيدي الوين</div>
-                  <div class="text-sm font-extrabold text-slate-200 truncate">${escapeHtml(state.names[mt.giver])}</div>
-                </div>
-              </div>
-
-              <button data-toggle-match="${activeIdx}-${mIdx}"
-                class="btn-toggle-match w-full py-2.5 rounded-xl text-xs font-black transition ${
-                  isDone
-                    ? 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                    : 'bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow'
-                }">
-                ${isDone ? 'تراجع عن الماتش ↩' : 'تم الماتش ✓'}
-              </button>
+        .map((mt, mIdx) => `
+          <div class="rounded-2xl p-3.5 bg-slate-900/85 border border-white/10 flex flex-col justify-between gap-2.5">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-400">ماتش ${mIdx + 1}</span>
+              <span class="text-emerald-400">جاهز للبحث</span>
             </div>
-          `;
-        })
+
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex-1 text-center bg-emerald-500/10 border border-emerald-500/35 rounded-xl py-2.5 px-2">
+                <div class="text-[10px] text-emerald-400 font-bold">🏆 يكسب</div>
+                <div class="text-sm font-black text-white truncate mt-0.5">${escapeHtml(state.names[mt.winner])}</div>
+              </div>
+              <div class="text-slate-500 font-black text-[11px]">VS</div>
+              <div class="flex-1 text-center bg-slate-800/90 border border-white/10 rounded-xl py-2.5 px-2">
+                <div class="text-[10px] text-slate-400 font-bold">🚪 يطلع قبل الخسارة</div>
+                <div class="text-sm font-extrabold text-slate-200 truncate mt-0.5">${escapeHtml(state.names[mt.giver])}</div>
+              </div>
+            </div>
+          </div>
+        `)
         .join('');
 
+      const progressPct = Math.round((idx / activeSchedule.length) * 100);
+
       container.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3">
           <div>
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[11px] font-black border border-emerald-500/30">
                 الجولة الحالية
               </span>
-              <span class="text-xs text-slate-400 font-bold">${completedInRound}/${round.matches.length} ماتشات</span>
+              <span class="text-xs text-slate-400 font-bold">التقدم: ${progressPct}%</span>
             </div>
             <h2 class="text-lg sm:text-xl font-black text-white mt-1">
-              الجولة ${round.roundNumber} من ${schedule.length}
+              الجولة ${round.roundNumber} من ${activeSchedule.length}
               ${round.phase === 'closing' ? '<span class="text-xs font-bold text-amber-400 mr-1.5">(تقفيل 🏆)</span>' : ''}
             </h2>
           </div>
@@ -629,11 +949,11 @@
           <div class="flex flex-wrap items-center gap-2">
             <button id="btnStartCountdown"
               class="px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 text-xs font-black transition flex items-center gap-1.5">
-              <span>⏱️</span> عدّاد بحث (3-2-1)
+              <span>⏱️</span> عدّاد (3-2-1 Search!)
             </button>
             <button id="btnCopyWA"
               class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 text-xs font-bold transition flex items-center gap-1.5">
-              <span>📋</span> نسخ الجولة للواتساب
+              <span>📋</span> نسخ للواتساب
             </button>
           </div>
         </div>
@@ -644,39 +964,41 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/10">
           ${resting.length > 0
-            ? `<div class="text-xs text-slate-400">☕ بيرتاح: <strong class="text-slate-200">${resting.map(escapeHtml).join('، ')}</strong></div>`
+            ? `<div class="text-xs text-slate-400">☕ بيرتاح في الجولة دي: <strong class="text-slate-200">${resting.map(escapeHtml).join('، ')}</strong></div>`
             : `<div class="text-xs text-slate-400">⚡ الكل بيلعب في الجولة دي</div>`
           }
 
-          <div class="flex items-center gap-2">
-            ${activeIdx > 0 ? `
-              <button id="btnPrevRound" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-white/10 transition">
-                ↩ الجولة السابقة
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+            ${idx > 0 ? `
+              <button id="btnPrevRound" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-white/10 transition">
+                ↩ السابقة
               </button>
             ` : ''}
-            <button id="btnCompleteRound" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-black transition shadow-lg">
-              إنهاء الجولة والانتقال للتالية ✓
+            <button id="btnNextRound" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-black transition shadow-lg">
+              تمت الجولة (التالي) ✅
             </button>
           </div>
         </div>
       `;
 
-      container.querySelectorAll('.btn-toggle-match').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const [r, m] = btn.dataset.toggleMatch.split('-').map(Number);
-          toggleMatch(r, m);
-        });
-      });
-
       document.getElementById('btnStartCountdown')?.addEventListener('click', runCountdown);
-      document.getElementById('btnCopyWA')?.addEventListener('click', () => copyCurrentRoundToWA(activeIdx));
-      document.getElementById('btnCompleteRound')?.addEventListener('click', () => completeEntireRound(activeIdx));
-      document.getElementById('btnPrevRound')?.addEventListener('click', () => undoRound(activeIdx - 1));
+      document.getElementById('btnCopyWA')?.addEventListener('click', copyCurrentRoundToWA);
+      document.getElementById('btnPrevRound')?.addEventListener('click', () => {
+        state.currentRoundIndex = Math.max(0, state.currentRoundIndex - 1);
+        saveState();
+        renderAll();
+      });
+      document.getElementById('btnNextRound')?.addEventListener('click', () => {
+        state.currentRoundIndex = Math.min(activeSchedule.length, state.currentRoundIndex + 1);
+        saveState();
+        renderAll();
+        showToast(`تمت الجولة ${round.roundNumber} ✅`);
+      });
     }
 
     function renderDashboard() {
       const container = document.getElementById('playersDashboard');
-      const { wins, recent } = computePlayerStates();
+      const { wins, recent } = computeCurrentPlayerStates();
       const n = state.playerCount;
       container.innerHTML = '';
 
@@ -685,9 +1007,10 @@
         const isFinished = w >= TARGET_WINS;
         const pct = Math.min(100, Math.round((w / TARGET_WINS) * 100));
 
-        // آخر 3 خصوم (Recently Met - ممنوع يقابلهم)
-        const recentPills = recent[i].length > 0
-          ? recent[i]
+        // عرض آخر 3 خصوم (من الأحدث للأقدم)
+        const newestFirst = [...recent[i]].reverse();
+        const recentPills = newestFirst.length > 0
+          ? newestFirst
               .map((oppIdx, pos) => {
                 const tag = pos === 0 ? 'الأحدث' : pos === 1 ? '2' : 'الأقدم';
                 return `
@@ -698,13 +1021,13 @@
                 `;
               })
               .join('')
-          : `<span class="text-xs text-slate-500">مفيش ماتشات لسه</span>`;
+          : `<span class="text-xs text-slate-500">مفيش ماتشات مسجلة</span>`;
 
-        // متاح يقابل مين حالياً
+        // متاح يلاعب مين حالياً
         const eligible = [];
         if (!isFinished) {
           for (let j = 0; j < n; j++) {
-            if (canMatch(i, j, wins, recent, TARGET_WINS)) {
+            if (canMatch(i, j, wins, recent)) {
               eligible.push(state.names[j]);
             }
           }
@@ -721,7 +1044,7 @@
                   </span>`
                 )
                 .join('')
-            : `<span class="text-xs text-amber-300">لا يوجد خصم متاح حالياً</span>`;
+            : `<span class="text-xs text-amber-300 font-bold">لا يوجد خصم متاح حالياً</span>`;
 
         const card = document.createElement('div');
         card.className = `glass-card rounded-2xl p-4 transition ${
@@ -760,14 +1083,14 @@
 
           <div class="mb-2.5">
             <div class="text-[11px] font-bold text-slate-400 mb-1.5 flex items-center justify-between">
-              <span>ممنوع يقابلهم (Recently Met):</span>
-              <span class="text-rose-400">${recent[i].length}/3</span>
+              <span>آخر 3 (ممنوع):</span>
+              <span class="text-rose-400">${newestFirst.length}/3</span>
             </div>
             <div class="flex flex-wrap gap-1.5">${recentPills}</div>
           </div>
 
           <div class="pt-2.5 border-t border-white/5">
-            <div class="text-[11px] font-bold text-slate-400 mb-1.5">متاح يقابلهم:</div>
+            <div class="text-[11px] font-bold text-slate-400 mb-1.5">متاح يلاعب:</div>
             <div class="flex flex-wrap gap-1.5">${eligibleHtml}</div>
           </div>
         `;
@@ -777,96 +1100,87 @@
 
     function renderScheduleTable() {
       const tbody = document.getElementById('scheduleTableBody');
-      const activeIdx = getActiveRoundIndex();
       tbody.innerHTML = '';
 
-      let totalMatches = 0;
-      let doneMatches = 0;
+      activeSchedule.forEach((round, rIdx) => {
+        const isDone = rIdx < state.currentRoundIndex;
+        const isCurrent = rIdx === state.currentRoundIndex;
 
-      schedule.forEach((round, rIdx) => {
-        const roundDone = round.matches.every((_, m) => Boolean(state.completed[`${rIdx}-${m}`]));
-        const isCurrent = rIdx === activeIdx;
-
-        round.matches.forEach((_, m) => {
-          totalMatches++;
-          if (state.completed[`${rIdx}-${m}`]) doneMatches++;
+        const playingSet = new Set();
+        round.matches.forEach((mt) => {
+          playingSet.add(mt.winner);
+          playingSet.add(mt.giver);
         });
+        const resting = [];
+        for (let i = 0; i < state.playerCount; i++) {
+          if (!playingSet.has(i)) resting.push(state.names[i]);
+        }
 
         const tr = document.createElement('tr');
-        tr.className = isCurrent
-          ? 'bg-emerald-500/10'
-          : roundDone
-            ? 'bg-slate-900/30 opacity-60'
-            : 'hover:bg-slate-800/40';
+        tr.className = `cursor-pointer transition ${
+          isCurrent
+            ? 'bg-emerald-500/15'
+            : isDone
+              ? 'bg-slate-900/35 opacity-65 hover:opacity-90'
+              : 'hover:bg-slate-800/45'
+        }`;
 
         const chips = round.matches
-          .map((mt, mIdx) => {
-            const mDone = Boolean(state.completed[`${rIdx}-${mIdx}`]);
-            return `
-              <button data-tbl-match="${rIdx}-${mIdx}"
-                class="btn-tbl-match inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-xs font-bold transition ${
-                  mDone
-                    ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400 line-through'
-                    : 'bg-slate-900/80 border-white/10 text-slate-200 hover:border-emerald-400/40'
-                }">
-                <span class="text-emerald-400 font-black">${escapeHtml(state.names[mt.winner])}</span>
-                <span class="text-slate-500 text-[10px]">يكسب</span>
-                <span>${escapeHtml(state.names[mt.giver])}</span>
-              </button>
-            `;
-          })
+          .map((mt) => `
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-xs font-bold ${
+              isDone
+                ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-400'
+                : 'bg-slate-900/80 border-white/10 text-slate-200'
+            }">
+              <span class="text-emerald-400 font-black">${escapeHtml(state.names[mt.winner])}</span>
+              <span class="text-slate-500 text-[10px]">يكسب</span>
+              <span>${escapeHtml(state.names[mt.giver])}</span>
+            </span>
+          `)
           .join(' ');
 
         const uniqueWins = [...new Set(round.winsAfter)];
-        const winsText =
-          uniqueWins.length === 1
-            ? `<span class="px-2 py-0.5 rounded bg-slate-800 text-emerald-400 text-xs font-bold">الكل (${uniqueWins[0]})</span>`
-            : round.winsAfter
-                .map((w, idx) => `<span class="${w >= TARGET_WINS ? 'text-amber-400 font-black' : 'text-slate-300'}">${escapeHtml(state.names[idx])}:${w}</span>`)
-                .join(' • ');
+        const winsText = uniqueWins.length === 1
+          ? `<span class="px-2 py-0.5 rounded bg-slate-800 text-emerald-400 text-xs font-bold">الكل (${uniqueWins[0]})</span>`
+          : round.winsAfter
+              .map((w, idx) => `<span class="${w >= TARGET_WINS ? 'text-amber-400 font-black' : 'text-slate-300'}">${escapeHtml(state.names[idx])}:${w}</span>`)
+              .join(' • ');
 
         tr.innerHTML = `
           <td class="py-2.5 px-3 text-center font-black ${isCurrent ? 'text-emerald-400' : 'text-slate-300'}">
             ${round.roundNumber}
           </td>
           <td class="py-2.5 px-3"><div class="flex flex-wrap gap-1.5">${chips}</div></td>
+          <td class="py-2.5 px-3 text-xs text-slate-400">${resting.length > 0 ? resting.map(escapeHtml).join('، ') : '—'}</td>
           <td class="py-2.5 px-3 text-xs leading-relaxed">${winsText}</td>
-          <td class="py-2.5 px-3 text-center">
-            <button data-tbl-round="${rIdx}"
-              class="btn-tbl-round px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
-                roundDone
-                  ? 'bg-slate-800 text-slate-400 border-white/10'
-                  : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/25'
-              }">
-              ${roundDone ? 'تراجع' : 'تم ✓'}
-            </button>
+          <td class="py-2.5 px-3 text-center text-xs font-bold">
+            ${isDone
+              ? '<span class="text-emerald-400">تمت ✅</span>'
+              : isCurrent
+                ? '<span class="px-2 py-0.5 rounded-md bg-emerald-500 text-slate-950 font-black">الحالية</span>'
+                : '<span class="text-slate-500">انتقال ↵</span>'
+            }
           </td>
         `;
+
+        tr.addEventListener('click', () => {
+          state.currentRoundIndex = rIdx;
+          saveState();
+          renderAll();
+          showToast(`تم الانتقال إلى الجولة ${round.roundNumber}`);
+        });
+
         tbody.appendChild(tr);
       });
 
-      tbody.querySelectorAll('.btn-tbl-match').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const [r, m] = btn.dataset.tblMatch.split('-').map(Number);
-          toggleMatch(r, m);
-        });
-      });
-
-      tbody.querySelectorAll('.btn-tbl-round').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const r = Number(btn.dataset.tblRound);
-          const allDone = schedule[r].matches.every((_, m) => Boolean(state.completed[`${r}-${m}`]));
-          if (allDone) undoRound(r);
-          else completeEntireRound(r);
-        });
-      });
-
       document.getElementById('scheduleStats').innerHTML = `
-        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-white/10">${schedule.length} جولة</span>
-        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">${doneMatches}/${totalMatches} ماتش</span>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-white/10">${activeSchedule.length} جولة</span>
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">مكتمل: ${state.currentRoundIndex}/${activeSchedule.length}</span>
       `;
 
-      const lastWins = schedule.length > 0 ? schedule[schedule.length - 1].winsAfter : Array(state.playerCount).fill(0);
+      const lastWins = activeSchedule.length > 0
+        ? activeSchedule[activeSchedule.length - 1].winsAfter
+        : computeCurrentPlayerStates().wins;
       const finished = [];
       const waiting = [];
       lastWins.forEach((w, idx) => {
@@ -875,62 +1189,198 @@
       });
 
       document.getElementById('endSummaryNote').innerHTML = `
-        <span class="text-amber-400 font-black">🏆 نهاية الأسبوع:</span>
-        هيقفلوا 15-0: <strong class="text-emerald-400">${finished.map(escapeHtml).join('، ')}</strong>
-        ${waiting.length > 0 ? ` — وهيقف عند آخر ماتش: <strong class="text-amber-300">${waiting.map(escapeHtml).join('، ')}</strong>.` : ''}
+        <span class="text-amber-400 font-black">🏆 نهاية الجدول:</span>
+        هيقفلوا 15-0: <strong class="text-emerald-400">${finished.length ? finished.map(escapeHtml).join('، ') : 'لا أحد بعد'}</strong>
+        ${waiting.length > 0 ? ` — وهيقف عند: <strong class="text-amber-300">${waiting.map(escapeHtml).join('، ')}</strong>.` : ''}
       `;
     }
 
     // =========================================================================
-    // 5. إجراءات التحديث والتحكم
+    // 6. نافذة "اتلغبطنا؟ كمل من النص" (Recovery Modal Logic)
     // =========================================================================
-    function toggleMatch(rIdx, mIdx) {
-      const key = `${rIdx}-${mIdx}`;
-      if (state.completed[key]) delete state.completed[key];
-      else state.completed[key] = true;
-      saveState();
-      renderAll();
+    function openRecoveryModal() {
+      pullCurrentStateIntoDraft();
+      document.getElementById('recoveryModal').classList.remove('hidden');
+      renderRecoveryModal();
     }
 
-    function completeEntireRound(rIdx) {
-      const round = schedule[rIdx];
-      if (!round) return;
-      round.matches.forEach((_, mIdx) => {
-        state.completed[`${rIdx}-${mIdx}`] = true;
+    function pullCurrentStateIntoDraft() {
+      const { wins, recent } = computeCurrentPlayerStates();
+      recDraft.playerCount = state.playerCount;
+      recDraft.names = [...state.names];
+      recDraft.wins = Array.from({ length: 6 }, (_, i) => (i < state.playerCount ? wins[i] : 0));
+      recDraft.slots = Array.from({ length: 6 }, (_, i) => {
+        if (i >= state.playerCount) return [-1, -1, -1];
+        const rev = [...recent[i]].reverse(); // [newest, middle, oldest]
+        return [
+          rev[0] !== undefined ? rev[0] : -1,
+          rev[1] !== undefined ? rev[1] : -1,
+          rev[2] !== undefined ? rev[2] : -1,
+        ];
       });
-      saveState();
-      renderAll();
-      showToast(`تم إنهاء الجولة ${rIdx + 1} ✓`);
     }
 
-    function undoRound(rIdx) {
-      const round = schedule[rIdx];
-      if (!round) return;
-      round.matches.forEach((_, mIdx) => {
-        delete state.completed[`${rIdx}-${mIdx}`];
+    function clearRecoveryDraft() {
+      recDraft.wins = [0, 0, 0, 0, 0, 0];
+      recDraft.slots = Array.from({ length: 6 }, () => [-1, -1, -1]);
+      renderRecoveryModal();
+      showToast('تم تصفير الخانات 🧹');
+    }
+
+    function renderRecoveryModal() {
+      const n = recDraft.playerCount;
+
+      document.querySelectorAll('.btn-rec-count').forEach((btn) => {
+        const cnt = Number(btn.dataset.recCount);
+        const isSel = cnt === n;
+        btn.className = isSel
+          ? 'btn-rec-count px-3 py-1.5 rounded-lg text-xs font-black bg-amber-400 text-slate-950 transition'
+          : 'btn-rec-count px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
       });
-      saveState();
-      renderAll();
-      showToast(`تم التراجع عن الجولة ${rIdx + 1}`);
+
+      const container = document.getElementById('recoveryCardsContainer');
+      container.innerHTML = '';
+
+      const slotLabels = [
+        '1. الأحدث (آخر ماتش)',
+        '2. اللي قبله (تاني أحدث)',
+        '3. الأقدم (تالت أحدث)',
+      ];
+
+      for (let i = 0; i < n; i++) {
+        const w = recDraft.wins[i];
+        const slots = recDraft.slots[i];
+
+        // التحقق من تكرار نفس الخصم في الـ 3 خانات
+        const nonEmpty = slots.filter((v) => v !== -1);
+        const hasDuplicate = new Set(nonEmpty).size !== nonEmpty.length;
+
+        const buildOptions = (selectedVal) => {
+          let html = `<option value="-1" ${selectedVal === -1 ? 'selected' : ''}>— لا يوجد / خصم خارجي —</option>`;
+          for (let j = 0; j < n; j++) {
+            if (j === i) continue;
+            html += `<option value="${j}" ${selectedVal === j ? 'selected' : ''}>${escapeHtml(recDraft.names[j] || `لاعب ${j + 1}`)}</option>`;
+          }
+          return html;
+        };
+
+        const card = document.createElement('div');
+        card.className = `rounded-2xl p-3.5 bg-slate-900/90 border ${
+          hasDuplicate ? 'border-rose-500/60' : w >= TARGET_WINS ? 'border-amber-400/50' : 'border-white/10'
+        } space-y-3`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-1 min-w-[160px]">
+              <span class="w-7 h-7 rounded-lg bg-slate-800 text-emerald-400 font-black text-xs flex items-center justify-center shrink-0">${i + 1}</span>
+              <input type="text" data-rec-name="${i}" value="${escapeHtml(recDraft.names[i] || `لاعب ${i + 1}`)}"
+                class="rec-name-input flex-1 bg-slate-950/80 border border-white/10 focus:border-emerald-400 rounded-xl px-2.5 py-1.5 text-sm font-bold text-white focus:outline-none" />
+            </div>
+
+            <!-- عدّاد الوينات -->
+            <div class="flex items-center gap-2">
+              ${w >= TARGET_WINS ? '<span class="px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-300 text-[11px] font-black border border-amber-400/40">مقفّل 15 ✅</span>' : ''}
+              <div class="flex items-center bg-slate-950 rounded-xl border border-white/10 p-0.5">
+                <button type="button" data-step-minus="${i}" class="btn-win-minus w-8 h-8 rounded-lg hover:bg-slate-800 text-rose-400 font-black text-base transition">−</button>
+                <span class="w-10 text-center text-sm font-black ${w >= TARGET_WINS ? 'text-amber-400' : 'text-emerald-400'}">${w}</span>
+                <button type="button" data-step-plus="${i}" class="btn-win-plus w-8 h-8 rounded-lg hover:bg-slate-800 text-emerald-400 font-black text-base transition">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- آخر 3 خصوم -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            ${[0, 1, 2].map((sIdx) => `
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">${slotLabels[sIdx]}</label>
+                <select data-rec-player="${i}" data-rec-slot="${sIdx}"
+                  class="rec-slot-select w-full bg-slate-950/90 border border-white/10 focus:border-amber-400 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-200 focus:outline-none">
+                  ${buildOptions(slots[sIdx])}
+                </select>
+              </div>
+            `).join('')}
+          </div>
+
+          ${hasDuplicate ? `
+            <div class="text-xs font-bold text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-1.5">
+              ⚠️ تحذير: اخترت نفس الخصم أكتر من مرة في آخر 3 ماتشات للاعب ده!
+            </div>
+          ` : ''}
+        `;
+
+        container.appendChild(card);
+      }
+
+      // ربط أحداث حقول النافذة
+      container.querySelectorAll('.rec-name-input').forEach((inp) => {
+        inp.addEventListener('change', (e) => {
+          const idx = Number(e.target.dataset.recName);
+          recDraft.names[idx] = e.target.value.trim() || `لاعب ${idx + 1}`;
+          renderRecoveryModal(); // لتحديث الأسماء داخل القوائم المنسدلة
+        });
+      });
+
+      container.querySelectorAll('.btn-win-minus').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.stepMinus);
+          recDraft.wins[idx] = Math.max(0, recDraft.wins[idx] - 1);
+          renderRecoveryModal();
+        });
+      });
+
+      container.querySelectorAll('.btn-win-plus').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.stepPlus);
+          recDraft.wins[idx] = Math.min(TARGET_WINS, recDraft.wins[idx] + 1);
+          renderRecoveryModal();
+        });
+      });
+
+      container.querySelectorAll('.rec-slot-select').forEach((sel) => {
+        sel.addEventListener('change', (e) => {
+          const pIdx = Number(e.target.dataset.recPlayer);
+          const sIdx = Number(e.target.dataset.recSlot);
+          recDraft.slots[pIdx][sIdx] = Number(e.target.value);
+          renderRecoveryModal();
+        });
+      });
     }
 
-    function shuffleRoles() {
-      const active = state.names.slice(0, state.playerCount);
-      for (let i = active.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [active[i], active[j]] = [active[j], active[i]];
+    function executeCustomSolver() {
+      const n = recDraft.playerCount;
+      const startWins = recDraft.wins.slice(0, n);
+      // تحويل [slot1_newest, slot2_middle, slot3_oldest] إلى oldest -> newest وتخطي -1
+      const startRecent = [];
+      for (let i = 0; i < n; i++) {
+        const [s1, s2, s3] = recDraft.slots[i];
+        const ordered = [s3, s2, s1].filter((v) => v >= 0 && v < n && v !== i);
+        startRecent.push(ordered);
       }
-      for (let i = 0; i < state.playerCount; i++) {
-        state.names[i] = active[i];
-      }
-      state.completed = {};
+
+      const result = solveCustomSchedule(n, startWins, startRecent);
+
+      state.playerCount = n;
+      state.names = [...recDraft.names];
+      state.customMode = true;
+      state.customStartWins = startWins;
+      state.customStartRecent = startRecent;
+      state.customSchedule = result.rounds;
+      state.customDiagnostics = result.diagnostics;
+      state.currentRoundIndex = 0;
+
       saveState();
+      document.getElementById('recoveryModal').classList.add('hidden');
       renderAll();
-      showToast('تم تبديل الأدوار عشوائياً للأسبوع الجديد 🔀');
+
+      if (result.diagnostics) {
+        showToast('تم الحساب مع وجود تنبيه بلوك ⚠️');
+      } else {
+        showToast(`تم حساب الجدول المخصص بنجاح (${result.rounds.length} جولة) 🚀`);
+      }
     }
 
     // =========================================================================
-    // 6. عدّاد البحث الصوتي (Web Audio API) + نسخ للواتساب
+    // 7. عدّاد البحث الصوتي + نسخ للواتساب
     // =========================================================================
     function playBeep(freq, duration) {
       try {
@@ -948,7 +1398,7 @@
         osc.start();
         osc.stop(ctx.currentTime + duration);
       } catch (e) {
-        // تجاهل إذا منع المتصفح الصوت
+        // تجاهل
       }
     }
 
@@ -983,15 +1433,23 @@
       }, 1000);
     }
 
-    function copyCurrentRoundToWA(activeIdx) {
-      const round = schedule[activeIdx];
+    function copyCurrentRoundToWA() {
+      const idx = state.currentRoundIndex;
+      const round = activeSchedule[idx];
       if (!round) return;
-      let text = `🏆 *فوت FC27 - الجولة ${round.roundNumber} من ${schedule.length}*\n`;
+
+      const { wins } = computeCurrentPlayerStates();
+      let text = `🏆 *فوت FC27 - الجولة ${round.roundNumber} من ${activeSchedule.length}*\n`;
+      text += `📊 *الرصيد الحالي:*\n`;
+      for (let i = 0; i < state.playerCount; i++) {
+        text += `• ${state.names[i]}: ${wins[i]}/15\n`;
+      }
       text += `────────────────\n`;
-      round.matches.forEach((mt, idx) => {
-        text += `ماتش ${idx + 1}: *${state.names[mt.winner]}* يكسب ${state.names[mt.giver]}\n`;
+      text += `⚽ *ماتشات الجولة:*\n`;
+      round.matches.forEach((mt, mIdx) => {
+        text += `${mIdx + 1}) *${state.names[mt.winner]}* يكسب ${state.names[mt.giver]}\n`;
       });
-      text += `────────────────\n⏱️ استعدوا للبحث مع بعض في نفس الثانية!`;
+      text += `────────────────\n⏱️ استعدوا للبحث في نفس الثانية!`;
 
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -1001,7 +1459,7 @@
       ta.select();
       try {
         document.execCommand('copy');
-        showToast('تم نسخ الجولة للواتساب! 📋');
+        showToast('تم نسخ الرصيد والجولة للواتساب! 📋');
       } catch (e) {
         showToast('تعذر النسخ تلقائياً');
       }
@@ -1009,7 +1467,7 @@
     }
 
     // =========================================================================
-    // 7. أدوات مساعدة وربط الأحداث
+    // 8. أدوات مساعدة وربط الأحداث
     // =========================================================================
     function escapeHtml(str) {
       return String(str)
@@ -1025,7 +1483,7 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
     function switchTab(tab) {
@@ -1047,7 +1505,7 @@
       }
     }
 
-    // ربط الأحداث
+    // أحداث الهيدر والإعدادات
     document.getElementById('btnToggleSetup').addEventListener('click', () => {
       state.setupOpen = !state.setupOpen;
       saveState();
@@ -1057,9 +1515,12 @@
     document.querySelectorAll('.btn-player-count').forEach((btn) => {
       btn.addEventListener('click', () => {
         const nextCount = Number(btn.dataset.count);
-        if (nextCount !== state.playerCount) {
+        if (nextCount !== state.playerCount || state.customMode) {
           state.playerCount = nextCount;
-          state.completed = {};
+          state.customMode = false;
+          state.customSchedule = null;
+          state.customDiagnostics = null;
+          state.currentRoundIndex = 0;
           saveState();
           renderAll();
           showToast(`تم التبديل إلى نظام ${nextCount} لاعبين`);
@@ -1067,7 +1528,22 @@
       });
     });
 
-    document.getElementById('btnShuffle').addEventListener('click', shuffleRoles);
+    document.getElementById('btnShuffle').addEventListener('click', () => {
+      const active = state.names.slice(0, state.playerCount);
+      for (let i = active.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [active[i], active[j]] = [active[j], active[i]];
+      }
+      for (let i = 0; i < state.playerCount; i++) {
+        state.names[i] = active[i];
+      }
+      state.currentRoundIndex = 0;
+      saveState();
+      renderAll();
+      showToast('تم تبديل الأدوار عشوائياً للأسبوع الجديد 🔀');
+    });
+
+    // أحداث التصفير
     document.getElementById('btnOpenReset').addEventListener('click', () => {
       document.getElementById('resetModal').classList.remove('hidden');
     });
@@ -1075,13 +1551,57 @@
       document.getElementById('resetModal').classList.add('hidden');
     });
     document.getElementById('btnConfirmReset').addEventListener('click', () => {
-      state.completed = {};
+      state.currentRoundIndex = 0;
+      state.customMode = false;
+      state.customSchedule = null;
+      state.customDiagnostics = null;
       saveState();
       document.getElementById('resetModal').classList.add('hidden');
       renderAll();
       showToast('تم تصفير الجدول 🔄');
     });
 
+    // أحداث نافذة الاستكمال المخصص
+    document.getElementById('btnOpenRecovery').addEventListener('click', openRecoveryModal);
+    document.getElementById('btnEditCustom').addEventListener('click', openRecoveryModal);
+    document.getElementById('btnExitCustom').addEventListener('click', () => {
+      state.customMode = false;
+      state.customSchedule = null;
+      state.customDiagnostics = null;
+      state.currentRoundIndex = 0;
+      saveState();
+      renderAll();
+      showToast('تمت العودة للجدول الأساسي (من الصفر)');
+    });
+
+    document.getElementById('btnCloseRecovery').addEventListener('click', () => {
+      document.getElementById('recoveryModal').classList.add('hidden');
+    });
+    document.getElementById('btnCancelRecovery').addEventListener('click', () => {
+      document.getElementById('recoveryModal').classList.add('hidden');
+    });
+
+    document.querySelectorAll('.btn-rec-count').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cnt = Number(btn.dataset.recCount);
+        recDraft.playerCount = cnt;
+        // تنظيف أي خصم بره النطاق الجديد
+        for (let i = 0; i < 6; i++) {
+          recDraft.slots[i] = recDraft.slots[i].map((v) => (v >= cnt ? -1 : v));
+        }
+        renderRecoveryModal();
+      });
+    });
+
+    document.getElementById('btnPullCurrentState').addEventListener('click', () => {
+      pullCurrentStateIntoDraft();
+      renderRecoveryModal();
+      showToast('تم سحب الوضع الحالي 📥');
+    });
+    document.getElementById('btnClearRecoveryInputs').addEventListener('click', clearRecoveryDraft);
+    document.getElementById('btnRunSolver').addEventListener('click', executeCustomSolver);
+
+    // أحداث العدّاد والتبويبات
     document.getElementById('btnRestartCountdown').addEventListener('click', runCountdown);
     document.getElementById('btnCloseCountdown').addEventListener('click', () => {
       if (countdownTimer) clearInterval(countdownTimer);
@@ -1091,7 +1611,7 @@
     document.getElementById('tabDashboard').addEventListener('click', () => switchTab('dashboard'));
     document.getElementById('tabSchedule').addEventListener('click', () => switchTab('schedule'));
 
-    // بدء التشغيل الفوري
+    // بدء التشغيل
     loadState();
     renderAll();
   </script>
