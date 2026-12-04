@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منظم فوت FC27 - لايف (15 وين)</title>
+  <!-- خطوط عربية عصرية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            fcbg: '#090d16',
+            fccard: '#111827',
+            fcneon: '#10b981',
+            fccrimson: '#ef4444',
+            fcgold: '#f59e0b',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #090d16;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.1), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.08), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.06), transparent 40%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+
+    .glass-card {
+      background: rgba(17, 24, 39, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .neon-glow {
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.16);
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.25);
+    }
+
+    .me-glow {
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.28);
+      border-color: rgba(56, 189, 248, 0.6) !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2937;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10b981;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.94); opacity: 0.9; }
+      50% { transform: scale(1.07); opacity: 1; }
+      100% { transform: scale(0.94); opacity: 0.9; }
+    }
+    .animate-pulse-ring {
+      animation: pulseRing 0.85s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-slate-950">
+
+  <!-- ==================== شاشة اللوبي (إنشاء / دخول غرفة) ==================== -->
+  <div id="lobbyScreen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-md w-full border border-emerald-500/25 neon-glow space-y-6">
+      <div class="text-center space-y-2">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-slate-950 font-black text-2xl shadow-lg">
+          FC
+        </div>
+        <h1 class="text-2xl font-black text-white">منظم فوت FC27 - لايف</h1>
+        <p class="text-xs sm:text-sm text-slate-400">
+          تنظيم الـ 15 وين لايف مع صحابك بدون بلوك الـ Recently Met (آخر 3 ماتشات)
+        </p>
+        <div id="authStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800/90 border border-white/10 text-xs font-bold text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span>جاري الاتصال بالسيرفر...</span>
+        </div>
+      </div>
+
+      <!-- إنشاء غرفة جديدة -->
+      <div class="space-y-3 pt-2">
+        <div class="flex rounded-xl bg-slate-900/90 p-1 border border-white/10">
+          <button type="button" data-lobby-count="6" class="btn-lobby-count flex-1 py-2 rounded-lg text-xs sm:text-sm font-black bg-emerald-500 text-slate-950 transition">
+            6 لاعبين (31 جولة)
+          </button>
+          <button type="button" data-lobby-count="5" class="btn-lobby-count flex-1 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition">
+            5 لاعبين
+          </button>
+        </div>
+
+        <button id="btnCreateRoom" disabled
+          class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-black text-sm sm:text-base transition shadow-lg flex items-center justify-center gap-2">
+          <span>🚀</span>
+          <span>إنشاء غرفة جديدة</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="flex-1 h-px bg-white/10"></div>
+        <span class="text-xs text-slate-500 font-bold">أو ادخل غرفة صحابك</span>
+        <div class="flex-1 h-px bg-white/10"></div>
+      </div>
+
+      <!-- دخول غرفة بكود -->
+      <div class="space-y-2.5">
+        <div class="flex gap-2">
+          <input id="joinCodeInput" type="text" maxlength="10" placeholder="مثال: FC-9421" dir="ltr"
+            class="flex-1 px-4 py-3 rounded-xl bg-slate-900/90 border border-white/15 focus:border-emerald-400 focus:outline-none text-center font-black text-base uppercase tracking-widest text-white placeholder:text-slate-600" />
+          <button id="btnJoinRoom" disabled
+            class="px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-black text-sm transition shrink-0">
+            دخول
+          </button>
+        </div>
+        <p id="lobbyError" class="hidden text-xs text-rose-400 font-bold text-center"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== التطبيق الرئيسي (بعد دخول الغرفة) ==================== -->
+  <div id="appShell" class="hidden pb-12">
+
+    <!-- الهيدر العلوي -->
+    <header class="sticky top-0 z-40 glass-card border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <!-- الشعار وحالة اللايف -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-slate-950 font-black text-base shadow">
+            FC
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-sm sm:text-base font-black text-white leading-tight">منظم فوت FC27</h1>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-[11px] font-black">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>لايف</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-400 mt-0.5">
+              <span>كود الغرفة:</span>
+              <span id="headerRoomCode" dir="ltr" class="font-black text-emerald-400 tracking-wider">----</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- أزرار الهيدر -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button id="btnShareRoom" title="نسخ كود ولينك الغرفة"
+            class="px-2.5 sm:px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-bold transition flex items-center gap-1.5">
+            <span>🔗</span>
+            <span class="hidden sm:inline">نسخ لينك الغرفة</span>
+            <span class="sm:hidden">مشاركة</span>
+          </button>
+
+          <button id="btnOpenSettings" title="الإعدادات والأسماء"
+            class="px-2.5 sm:px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 text-xs font-bold transition flex items-center gap-1.5">
+            <span>⚙️</span>
+            <span class="hidden sm:inline">الإعدادات</span>
+          </button>
+
+          <button id="btnLeaveRoom" title="تغيير الغرفة"
+            class="px-2.5 py-2 rounded-xl bg-slate-800/80 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 border border-white/10 text-xs font-bold transition">
+            خروج
+          </button>
+        </div>
+      </div>
+
+      <!-- شريط "أنا مين؟" (Highlight Me) -->
+      <div class="border-t border-white/5 bg-slate-950/60">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2 flex items-center gap-2 overflow-x-auto">
+          <span class="text-xs font-extrabold text-sky-400 shrink-0">👤 أنا مين؟</span>
+          <div id="highlightMeBar" class="flex items-center gap-1.5">
+            <!-- يتم توليد أزرار اللاعبين هنا -->
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-5">
+
+      <!-- 1. بطاقة الجولة الحالية (Live Spotlight) -->
+      <section id="activeRoundSection" class="glass-card rounded-2xl p-4 sm:p-5 border border-emerald-500/30 neon-glow">
+        <!-- يتم ملؤها ديناميكياً -->
+      </section>
+
+      <!-- 2. التبويبات: لوحة اللاعبين (Recently Met) / الجدول الكامل -->
+      <div class="flex rounded-2xl bg-slate-900/90 p-1 border border-white/10 max-w-md mx-auto">
+        <button id="tabDashboard" class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-emerald-500 text-slate-950 transition">
+          📊 اللاعبين و Recently Met
+        </button>
+        <button id="tabSchedule" class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition">
+          📅 الجدول الكامل
+        </button>
+      </div>
+
+      <!-- قسم لوحة اللاعبين والـ Recently Met -->
+      <section id="dashboardView" class="space-y-3">
+        <div id="playersDashboard" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- بطاقات اللاعبين -->
+        </div>
+      </section>
+
+      <!-- قسم الجدول الكامل -->
+      <section id="scheduleView" class="hidden glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white">📅 الجدول الكامل للجولات</h2>
+            <p class="text-xs text-slate-400">اضغط على أي ماتش لتحديث حالته لايف للجميع</p>
+          </div>
+          <div id="scheduleStats" class="flex flex-wrap items-center gap-2 text-xs font-bold"></div>
+        </div>
+
+        <div id="endSummaryNote" class="rounded-xl p-3 bg-slate-900/80 border border-white/10 text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
+
+        <div class="overflow-x-auto rounded-xl border border-white/10">
+          <table class="w-full text-right border-collapse min-w-[560px]">
+            <thead>
+              <tr class="bg-slate-900/90 text-slate-400 text-xs border-b border-white/10">
+                <th class="py-2.5 px-3 font-bold w-14 text-center">جولة</th>
+                <th class="py-2.5 px-3 font-bold">الماتشات (الفايز 🏆 ← اللي بيدي الوين 🚪)</th>
+                <th class="py-2.5 px-3 font-bold w-44">الرصيد بعد الجولة</th>
+                <th class="py-2.5 px-3 font-bold w-24 text-center">الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleTableBody" class="divide-y divide-white/5 text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== نافذة الإعدادات (Modal) ==================== -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-5 sm:p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto border border-white/15 space-y-5">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h2 class="text-lg font-black text-white flex items-center gap-2">
+          <span>⚙️</span> إعدادات الغرفة والأسماء
+        </h2>
+        <button id="btnCloseSettings" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
+      </div>
+
+      <!-- عدد اللاعبين -->
+      <div class="space-y-2">
+        <label class="text-xs font-bold text-slate-400">نظام المجموعة:</label>
+        <div class="flex rounded-xl bg-slate-900/90 p-1 border border-white/10">
+          <button type="button" data-settings-count="6" class="btn-settings-count flex-1 py-2 rounded-lg text-xs sm:text-sm font-black transition">
+            6 لاعبين (31 جولة)
+          </button>
+          <button type="button" data-settings-count="5" class="btn-settings-count flex-1 py-2 rounded-lg text-xs sm:text-sm font-bold transition">
+            5 لاعبين
+          </button>
+        </div>
+      </div>
+
+      <!-- أسماء اللاعبين -->
+      <div class="space-y-2">
+        <label class="text-xs font-bold text-slate-400">أسماء اللاعبين (تتحدث لايف عند الجميع):</label>
+        <div id="settingsNamesGrid" class="grid grid-cols-2 gap-2.5">
+          <!-- خانات الأسماء -->
+        </div>
+      </div>
+
+      <!-- أزرار الحفظ والتبديل والتصفير -->
+      <div class="space-y-2.5 pt-2 border-t border-white/10">
+        <button id="btnSaveSettings"
+          class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm transition shadow-lg">
+          💾 حفظ التغييرات لايف
+        </button>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btnShuffleRoles"
+            class="py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-400/30 text-xs font-bold transition">
+            🔀 تبديل الأدوار عشوائياً
+          </button>
+          <button id="btnOpenResetConfirm"
+            class="py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold transition">
+            🔄 تصفير الأسبوع
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة تأكيد تصفير الأسبوع ==================== -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl p-6 max-w-sm w-full border border-rose-500/40 space-y-4">
+      <h3 class="text-lg font-black text-white">تصفير الأسبوع للجميع؟</h3>
+      <p class="text-sm text-slate-400">سيتم مسح كل الماتشات المكتملة وإعادة الجميع للصفر لايف على كل الموبايلات.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="btnCancelReset" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">إلغاء</button>
+        <button id="btnConfirmReset" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-black text-white">نعم، صفّر الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة عدّاد البحث المتزامن (3-2-1 Search!) ==================== -->
+  <div id="countdownModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-8 max-w-sm w-full text-center border border-emerald-500/40 neon-glow">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-black mb-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>متزامن مع كل صحابك لايف</span>
+      </div>
+      <p class="text-sm font-bold text-slate-300">استعدوا للبحث في نفس الثانية!</p>
+      <div id="countdownNumber" class="text-7xl font-black text-emerald-400 my-6 animate-pulse-ring">3</div>
+      <p id="countdownSub" class="text-xs text-slate-400 mb-5">خليك واقف على زرار Search...</p>
+      <button id="btnCloseCountdown" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-white/10 transition">
+        إغلاق
+      </button>
+    </div>
+  </div>
+
+  <!-- إشعار Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 border border-emerald-500/40 text-xs sm:text-sm font-bold text-emerald-400 shadow-2xl whitespace-nowrap">
+    تم بنجاح!
+  </div>
+
+  <!-- ==================== منطق التطبيق و Firebase Firestore ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. تهيئة Firebase والمصادقة (Auth Before Queries)
+    // =========================================================================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'fc27-fut-planner';
+    const firebaseConfig = typeof __firebase_config !== 'undefined'
+      ? JSON.parse(__firebase_config)
+      : null;
+
+    let app = null;
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+
+    const DEFAULT_NAMES = ['أحمد', 'محمد', 'يوسف', 'عمر', 'كريم', 'مصطفى'];
+    const TARGET_WINS = 15;
+
+    // حالة الجلسة الحالية
+    let lobbySelectedCount = 6;
+    let currentRoomCode = null;
+    let roomUnsubscribe = null;
+    let highlightMeIdx = null; // يتم حفظه في ملف المستخدم الخاص بـ Firestore
+    let lastCountdownTrigger = 0;
+    let countdownTimer = null;
+    let activeTab = 'dashboard';
+
+    // بيانات الغرفة المتزامنة من Firestore
+    let roomState = {
+      playerCount: 6,
+      names: [...DEFAULT_NAMES],
+      completed: {},
+      countdownTrigger: 0,
+    };
+
+    let schedule = [];
+
+    // =========================================================================
+    // 2. الجداول الرياضية الصارمة (6 لاعبين = 31 جولة، 5 لاعبين)
+    // =========================================================================
+    // الدورة الأساسية لـ 6 لاعبين (10 جولات = +5 وين للكل، فاصل 4 ماتشات)
+    const CYCLE_6 = [
+      [[0, 1], [3, 2], [4, 5]], // R1
+      [[2, 0], [1, 4], [5, 3]], // R2
+      [[0, 3], [1, 5], [2, 4]], // R3
+      [[4, 0], [3, 1], [5, 2]], // R4
+      [[0, 5], [2, 1], [4, 3]], // R5
+      [[1, 0], [3, 2], [5, 4]], // R6
+      [[0, 2], [4, 1], [5, 3]], // R7
+      [[3, 0], [1, 5], [2, 4]], // R8
+      [[0, 4], [3, 1], [2, 5]], // R9
+      [[5, 0], [1, 2], [4, 3]], // R10
+    ];
+
+    // الدورة الأساسية لـ 5 لاعبين (5 جولات = +2 وين للكل، ماتشين لكل جولة)
+    const CYCLE_5 = [
+      [[0, 1], [2, 4]], // R1 (rest 3)
+      [[1, 2], [3, 0]], // R2 (rest 4)
+      [[2, 3], [4, 1]], // R3 (rest 0)
+      [[3, 4], [0, 2]], // R4 (rest 1)
+      [[4, 0], [1, 3]], // R5 (rest 2)
+    ];
+
+    function canMatch(a, b, wins, recent, target) {
+      if (a === b) return false;
+      if (wins[a] >= target || wins[b] >= target) return false;
+      if (Math.abs(wins[a] - wins[b]) > 1) return false;
+      if (recent[a].includes(b) || recent[b].includes(a)) return false;
+      return true;
+    }
+
+    function applyMatchToSim(winner, giver, wins, recent) {
+      wins[winner] += 1;
+      recent[winner] = [giver, ...recent[winner]].slice(0, 3);
+      recent[giver] = [winner, ...recent[giver]].slice(0, 3);
+    }
+
+    /**
+     * توليد الجدول الدقيق لـ 6 لاعبين (31 جولة بالظبط) أو 5 لاعبين
+     */
+    function generateSchedule(n) {
+      const wins = Array(n).fill(0);
+      const recent = Array.from({ length: n }, () => []);
+      const rounds = [];
+
+      if (n === 6) {
+        // من 0 لـ 5 (جولات 1-10) + من 5 لـ 10 (جولات 11-20) + من 10 لـ 14 (جولات 21-28)
+        const baseOrder = [
+          ...CYCLE_6,
+          ...CYCLE_6,
+          ...CYCLE_6.slice(0, 8),
+        ];
+
+        baseOrder.forEach((pairs) => {
+          const matches = pairs.map(([winner, giver]) => {
+            applyMatchToSim(winner, giver, wins, recent);
+            return { winner, giver };
+          });
+          rounds.push({
+            roundNumber: rounds.length + 1,
+            phase: 'cycle',
+            matches,
+            winsAfter: [...wins],
+          });
+        });
+
+        // جولات التقفيل الدقيقة (29، 30، 31)
+        const closing6 = [
+          [[0, 4], [1, 3], [2, 5]], // R29: 1,2,3 -> 15-0
+          [[3, 4]],                 // R30: 4 -> 15-0 (6 waits)
+          [[4, 5]],                 // R31: 5 -> 15-0 (6 ends 14-0)
+        ];
+
+        closing6.forEach((pairs) => {
+          const matches = pairs.map(([winner, giver]) => {
+            applyMatchToSim(winner, giver, wins, recent);
+            return { winner, giver };
+          });
+          rounds.push({
+            roundNumber: rounds.length + 1,
+            phase: 'closing',
+            matches,
+            winsAfter: [...wins],
+          });
+        });
+
+        return rounds;
+      }
+
+      // نظام 5 لاعبين: 7 دورات (35 جولة) توصل الجميع لـ 14-0
+      for (let c = 0; c < 7; c++) {
+        CYCLE_5.forEach((pairs) => {
+          const matches = pairs.map(([winner, giver]) => {
+            applyMatchToSim(winner, giver, wins, recent);
+            return { winner, giver };
+          });
+          rounds.push({
+            roundNumber: rounds.length + 1,
+            phase: 'cycle',
+            matches,
+            winsAfter: [...wins],
+          });
+        });
+      }
+
+      // جولات التقفيل لـ 5 لاعبين (توصيل 4 لاعبين لـ 15-0 والخامس 14-0 بدون كسر Recently Met)
+      let safety = 0;
+      while (safety < 15) {
+        safety++;
+        const activePlayers = [];
+        for (let i = 0; i < n; i++) {
+          if (wins[i] < TARGET_WINS) activePlayers.push(i);
+        }
+        if (activePlayers.length < 2) break;
+
+        const bestRound = findBestClosingRound(activePlayers, wins, recent, TARGET_WINS);
+        if (!bestRound || bestRound.length === 0) break;
+
+        const matches = bestRound.map(([winner, giver]) => {
+          applyMatchToSim(winner, giver, wins, recent);
+          return { winner, giver };
+        });
+
+        rounds.push({
+          roundNumber: rounds.length + 1,
+          phase: 'closing',
+          matches,
+          winsAfter: [...wins],
+        });
+      }
+
+      return rounds;
+    }
+
+    function findBestClosingRound(activePlayers, wins, recent, target) {
+      let bestMatches = [];
+      let bestScore = -1;
+
+      function backtrack(usedMask, currentPairs) {
+        if (currentPairs.length > 0) {
+          const simWins = [...wins];
+          const simRecent = recent.map((r) => [...r]);
+          let finishers = 0;
+          for (const [w, g] of currentPairs) {
+            applyMatchToSim(w, g, simWins, simRecent);
+            if (simWins[w] === target) finishers++;
+          }
+          let futureEdges = 0;
+          for (let i = 0; i < simWins.length; i++) {
+            for (let j = i + 1; j < simWins.length; j++) {
+              if (canMatch(i, j, simWins, simRecent, target)) futureEdges++;
+            }
+          }
+          const score = currentPairs.length * 100 + futureEdges * 15 + finishers * 10;
+          if (score > bestScore) {
+            bestScore = score;
+            bestMatches = currentPairs.map((p) => [...p]);
+          }
+        }
+
+        let firstIdx = -1;
+        for (let i = 0; i < activePlayers.length; i++) {
+          if (!(usedMask & (1 << i))) {
+            firstIdx = i;
+            break;
+          }
+        }
+        if (firstIdx === -1) return;
+
+        backtrack(usedMask | (1 << firstIdx), currentPairs);
+
+        const pA = activePlayers[firstIdx];
+        for (let j = firstIdx + 1; j < activePlayers.length; j++) {
+          if (usedMask & (1 << j)) continue;
+          const pB = activePlayers[j];
+          if (!canMatch(pA, pB, wins, recent, target)) continue;
+
+          currentPairs.push([pA, pB]);
+          backtrack(usedMask | (1 << firstIdx) | (1 << j), currentPairs);
+          currentPairs.pop();
+        }
+      }
+
+      backtrack(0, []);
+      return bestMatches;
+    }
+
+    // =========================================================================
+    // 3. دوال Firestore (قواعد المسارات الصارمة والمصادقة أولاً)
+    // =========================================================================
+    function getRoomDocRef(code) {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'fc27_rooms', code);
+    }
+
+    function getUserPrefDocRef(uid) {
+      return doc(db, 'artifacts', appId, 'users', uid, 'fc27_prefs', 'highlight');
+    }
+
+    async function initFirebase() {
+      const badge = document.getElementById('authStatusBadge');
+      try {
+        if (!firebaseConfig) {
+          throw new Error('إعدادات Firebase غير متوفرة في هذه البيئة.');
+        }
+        app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        currentUser = auth.currentUser;
+        if (!currentUser) throw new Error('تعذر المصادقة');
+
+        badge.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span class="text-emerald-400">متصل بالسيرفر وجاهز لايف</span>
+        `;
+        document.getElementById('btnCreateRoom').disabled = false;
+        document.getElementById('btnJoinRoom').disabled = false;
+
+        // استرجاع اختيار "أنا مين؟" الخاص بهذا الجهاز/المستخدم
+        await loadHighlightPref();
+
+        // التحقق من وجود كود غرفة في الرابط (?room=CODE)
+        const params = new URLSearchParams(window.location.search);
+        const urlRoom = params.get('room');
+        if (urlRoom) {
+          const cleanCode = urlRoom.trim().toUpperCase();
+          document.getElementById('joinCodeInput').value = cleanCode;
+          await joinRoom(cleanCode);
+        }
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        badge.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+          <span class="text-rose-400">خطأ في الاتصال بالسيرفر</span>
+        `;
+      }
+    }
+
+    async function loadHighlightPref() {
+      if (!currentUser || !db) return;
+      try {
+        const snap = await getDoc(getUserPrefDocRef(currentUser.uid));
+        if (snap.exists()) {
+          const data = snap.data();
+          if (typeof data.playerIdx === 'number') {
+            highlightMeIdx = data.playerIdx;
+          }
+        }
+      } catch (e) {
+        // تجاهل بصمت إذا لم يوجد تفضيل سابق
+      }
+    }
+
+    async function saveHighlightPref(idx) {
+      highlightMeIdx = idx;
+      renderAll();
+      if (!currentUser || !db) return;
+      try {
+        await setDoc(getUserPrefDocRef(currentUser.uid), { playerIdx: idx }, { merge: true });
+      } catch (e) {
+        console.error('Save pref error:', e);
+      }
+    }
+
+    function generateRoomCode() {
+      const digits = Math.floor(1000 + Math.random() * 9000);
+      return `FC-${digits}`;
+    }
+
+    async function createRoom() {
+      if (!currentUser || !db) return;
+      const code = generateRoomCode();
+      const initialData = {
+        playerCount: lobbySelectedCount,
+        names: [...DEFAULT_NAMES],
+        completed: {},
+        countdownTrigger: 0,
+        createdAt: Date.now(),
+      };
+
+      try {
+        await setDoc(getRoomDocRef(code), initialData);
+        enterRoom(code);
+        showToast(`تم إنشاء الغرفة ${code} بنجاح! 🚀`);
+      } catch (err) {
+        console.error('Create room error:', err);
+        showLobbyError('حدث خطأ أثناء إنشاء الغرفة. حاول مرة أخرى.');
+      }
+    }
+
+    async function joinRoom(rawCode) {
+      if (!currentUser || !db) return;
+      const code = rawCode.trim().toUpperCase();
+      if (!code) {
+        showLobbyError('من فضلك اكتب كود الغرفة أولاً.');
+        return;
+      }
+
+      try {
+        const snap = await getDoc(getRoomDocRef(code));
+        if (!snap.exists()) {
+          showLobbyError(`الغرفة "${code}" غير موجودة. تأكد من الكود.`);
+          return;
+        }
+        enterRoom(code);
+      } catch (err) {
+        console.error('Join room error:', err);
+        showLobbyError('تعذر الدخول للغرفة. تحقق من الاتصال.');
+      }
+    }
+
+    function enterRoom(code) {
+      currentRoomCode = code;
+      document.getElementById('lobbyError').classList.add('hidden');
+      document.getElementById('lobbyScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      document.getElementById('headerRoomCode').textContent = code;
+
+      // تحديث الرابط بدون إعادة تحميل الصفحة
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('room', code);
+        window.history.replaceState({}, '', url.toString());
+      } catch (e) {
+        // تجاهل إذا كانت بيئة iFrame تمنع تعديل التاريخ
+      }
+
+      if (roomUnsubscribe) roomUnsubscribe();
+
+      // الاشتراك في التحديثات اللحظية (onSnapshot مع Error Callback)
+      roomUnsubscribe = onSnapshot(
+        getRoomDocRef(code),
+        (docSnap) => {
+          if (!docSnap.exists()) return;
+          const data = docSnap.data();
+          const prevTrigger = roomState.countdownTrigger || 0;
+
+          roomState = {
+            playerCount: data.playerCount === 5 ? 5 : 6,
+            names: Array.isArray(data.names) && data.names.length >= 6 ? data.names : [...DEFAULT_NAMES],
+            completed: data.completed || {},
+            countdownTrigger: data.countdownTrigger || 0,
+          };
+
+          // إذا تم إطلاق عدّاد بحث متزامن جديد خلال آخر 6 ثوانٍ
+          if (
+            roomState.countdownTrigger > prevTrigger &&
+            roomState.countdownTrigger !== lastCountdownTrigger &&
+            Date.now() - roomState.countdownTrigger < 6000
+          ) {
+            lastCountdownTrigger = roomState.countdownTrigger;
+            runLocalCountdown();
+          }
+
+          renderAll();
+        },
+        (error) => {
+          console.error('onSnapshot error:', error);
+          showToast('انقطع الاتصال المباشر، جاري المحاولة...');
+        }
+      );
+    }
+
+    async function updateRoomInFirestore(partialData) {
+      if (!currentUser || !db || !currentRoomCode) return;
+      try {
+        await updateDoc(getRoomDocRef(currentRoomCode), partialData);
+      } catch (err) {
+        console.error('Update room error:', err);
+        showToast('تعذر حفظ التحديث، تحقق من الإنترنت');
+      }
+    }
+
+    // =========================================================================
+    // 4. حساب حالة اللاعبين والـ Recently Met
+    // =========================================================================
+    function computeLivePlayerStates() {
+      const n = roomState.playerCount;
+      const wins = Array(n).fill(0);
+      const recent = Array.from({ length: n }, () => []);
+
+      for (let r = 0; r < schedule.length; r++) {
+        const round = schedule[r];
+        for (let m = 0; m < round.matches.length; m++) {
+          if (roomState.completed[`${r}-${m}`]) {
+            const { winner, giver } = round.matches[m];
+            applyMatchToSim(winner, giver, wins, recent);
+          }
+        }
+      }
+      return { wins, recent };
+    }
+
+    function getActiveRoundIndex() {
+      for (let r = 0; r < schedule.length; r++) {
+        const allDone = schedule[r].matches.every((_, m) => Boolean(roomState.completed[`${r}-${m}`]));
+        if (!allDone) return r;
+      }
+      return -1;
+    }
+
+    // =========================================================================
+    // 5. دوال العرض (Rendering)
+    // =========================================================================
+    function renderAll() {
+      schedule = generateSchedule(roomState.playerCount);
+      if (highlightMeIdx !== null && highlightMeIdx >= roomState.playerCount) {
+        highlightMeIdx = null;
+      }
+      renderHighlightMeBar();
+      renderActiveRound();
+      renderDashboard();
+      renderScheduleTable();
+    }
+
+    function renderHighlightMeBar() {
+      const bar = document.getElementById('highlightMeBar');
+      bar.innerHTML = '';
+
+      const noneBtn = document.createElement('button');
+      noneBtn.className = `px-2.5 py-1 rounded-lg text-xs font-bold shrink-0 transition border ${
+        highlightMeIdx === null
+          ? 'bg-sky-500 text-slate-950 border-sky-400'
+          : 'bg-slate-900 text-slate-400 border-white/10 hover:text-white'
+      }`;
+      noneBtn.textContent = 'الكل';
+      noneBtn.onclick = () => saveHighlightPref(null);
+      bar.appendChild(noneBtn);
+
+      for (let i = 0; i < roomState.playerCount; i++) {
+        const btn = document.createElement('button');
+        const isMe = highlightMeIdx === i;
+        btn.className = `px-2.5 py-1 rounded-lg text-xs font-bold shrink-0 transition border ${
+          isMe
+            ? 'bg-sky-500 text-slate-950 border-sky-400 shadow'
+            : 'bg-slate-900 text-slate-300 border-white/10 hover:border-sky-400/40'
+        }`;
+        btn.textContent = roomState.names[i];
+        btn.onclick = () => saveHighlightPref(i);
+        bar.appendChild(btn);
+      }
+    }
+
+    function renderActiveRound() {
+      const container = document.getElementById('activeRoundSection');
+      const activeIdx = getActiveRoundIndex();
+
+      if (activeIdx === -1) {
+        container.innerHTML = `
+          <div class="text-center py-5 space-y-2">
+            <div class="text-4xl">🏆</div>
+            <h2 class="text-xl font-black text-amber-400">ألف مبروك! خلصتوا الـ 15 وين بالكامل</h2>
+            <p class="text-xs sm:text-sm text-slate-300">افتح الإعدادات لعمل "تبديل الأدوار عشوائياً" للأسبوع الجاي.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const round = schedule[activeIdx];
+      const completedInRound = round.matches.filter((_, m) => roomState.completed[`${activeIdx}-${m}`]).length;
+
+      // اللاعبين اللي بيرتاحوا في الجولة دي
+      const playingSet = new Set();
+      round.matches.forEach((mt) => {
+        playingSet.add(mt.winner);
+        playingSet.add(mt.giver);
+      });
+      const resting = [];
+      for (let i = 0; i < roomState.playerCount; i++) {
+        if (!playingSet.has(i)) resting.push(roomState.names[i]);
+      }
+
+      const matchesHtml = round.matches
+        .map((mt, mIdx) => {
+          const isDone = Boolean(roomState.completed[`${activeIdx}-${mIdx}`]);
+          const involvesMe = highlightMeIdx !== null && (mt.winner === highlightMeIdx || mt.giver === highlightMeIdx);
+
+          return `
+            <div class="rounded-2xl p-3.5 border transition flex flex-col justify-between gap-3 ${
+              isDone
+                ? 'bg-emerald-950/30 border-emerald-500/40 opacity-75'
+                : involvesMe
+                  ? 'bg-sky-950/35 border-sky-400 me-glow'
+                  : 'bg-slate-900/85 border-white/10'
+            }">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="${involvesMe ? 'text-sky-400' : 'text-slate-400'}">
+                  ${involvesMe ? '⭐ ماتشك الآن' : `ماتش ${mIdx + 1}`}
+                </span>
+                ${isDone ? '<span class="text-emerald-400">تم ✓</span>' : '<span class="text-amber-400">جاري اللعب</span>'}
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex-1 text-center bg-emerald-500/10 border border-emerald-500/30 rounded-xl py-2 px-2">
+                  <div class="text-[10px] text-emerald-400 font-bold">🏆 بيكسب</div>
+                  <div class="text-sm font-black text-white truncate">${escapeHtml(roomState.names[mt.winner])}</div>
+                </div>
+                <div class="text-slate-500 font-black text-[11px]">VS</div>
+                <div class="flex-1 text-center bg-slate-800/90 border border-white/10 rounded-xl py-2 px-2">
+                  <div class="text-[10px] text-slate-400 font-bold">🚪 بيدي الوين</div>
+                  <div class="text-sm font-extrabold text-slate-200 truncate">${escapeHtml(roomState.names[mt.giver])}</div>
+                </div>
+              </div>
+
+              <button data-toggle-match="${activeIdx}-${mIdx}"
+                class="btn-toggle-match w-full py-2.5 rounded-xl text-xs font-black transition ${
+                  isDone
+                    ? 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                    : 'bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow'
+                }">
+                ${isDone ? 'تراجع عن الماتش ↩' : 'تم الماتش ✓'}
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[11px] font-black border border-emerald-500/30">
+                الجولة الحالية
+              </span>
+              <span class="text-xs text-slate-400 font-bold">${completedInRound}/${round.matches.length} ماتشات</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-black text-white mt-1">
+              الجولة ${round.roundNumber} من ${schedule.length}
+              ${round.phase === 'closing' ? '<span class="text-xs font-bold text-amber-400 mr-1.5">(تقفيل 🏆)</span>' : ''}
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnTriggerCountdown"
+              class="px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 text-xs font-black transition flex items-center gap-1.5">
+              <span>⏱️</span> عدّاد بحث (3-2-1)
+            </button>
+            <button id="btnCopyCurrentWA"
+              class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 text-xs font-bold transition flex items-center gap-1.5">
+              <span>📋</span> واتساب
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+          ${matchesHtml}
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/10">
+          ${resting.length > 0
+            ? `<div class="text-xs text-slate-400">☕ بيرتاح: <strong class="text-slate-200">${resting.map(escapeHtml).join('، ')}</strong></div>`
+            : `<div class="text-xs text-slate-400">⚡ الكل بيلعب في الجولة دي</div>`
+          }
+
+          <div class="flex items-center gap-2">
+            ${activeIdx > 0 ? `
+              <button id="btnUndoPrevRound" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-white/10 transition">
+                ↩ تراجع
+              </button>
+            ` : ''}
+            <button id="btnCompleteRound" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-black transition shadow-lg">
+              إنهاء الجولة والانتقال للتالية ✓
+            </button>
+          </div>
+        </div>
+      `;
+
+      // ربط أحداث الجولة الحالية
+      container.querySelectorAll('.btn-toggle-match').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [r, m] = btn.dataset.toggleMatch.split('-').map(Number);
+          toggleMatch(r, m);
+        });
+      });
+
+      document.getElementById('btnTriggerCountdown')?.addEventListener('click', triggerSyncedCountdown);
+      document.getElementById('btnCopyCurrentWA')?.addEventListener('click', () => copyCurrentRoundToWA(activeIdx));
+      document.getElementById('btnCompleteRound')?.addEventListener('click', () => completeEntireRound(activeIdx));
+      document.getElementById('btnUndoPrevRound')?.addEventListener('click', () => undoRound(activeIdx - 1));
+    }
+
+    function renderDashboard() {
+      const container = document.getElementById('playersDashboard');
+      const { wins, recent } = computeLivePlayerStates();
+      const n = roomState.playerCount;
+      container.innerHTML = '';
+
+      for (let i = 0; i < n; i++) {
+        const w = wins[i];
+        const isFinished = w >= TARGET_WINS;
+        const isMe = highlightMeIdx === i;
+        const pct = Math.min(100, Math.round((w / TARGET_WINS) * 100));
+
+        // آخر 3 ماتشات (Recently Met - ممنوع في السيرش)
+        const recentPills = recent[i].length > 0
+          ? recent[i]
+              .map((oppIdx, pos) => {
+                const tag = pos === 0 ? 'الأحدث' : pos === 1 ? '2' : 'الأقدم';
+                return `
+                  <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-rose-500/15 border border-rose-500/35 text-rose-200 text-xs font-bold">
+                    <span class="text-[10px] text-rose-400">🔒 ${tag}:</span>
+                    <span>${escapeHtml(roomState.names[oppIdx])}</span>
+                  </span>
+                `;
+              })
+              .join('')
+          : `<span class="text-xs text-slate-500">م
